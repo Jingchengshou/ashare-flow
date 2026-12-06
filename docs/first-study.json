@@ -1,0 +1,180 @@
+{
+  "config": {
+    "initial_cash": 1000000.0,
+    "top_k": 30,
+    "max_weight": 0.05,
+    "drawdown_limit": 0.3,
+    "commission": 0.00025,
+    "min_commission": 5.0,
+    "transfer_fee": 1e-05,
+    "stamp_tax": 0.0005,
+    "slippage_bps": 5.0,
+    "train_days": 126,
+    "refit_weeks": 4,
+    "horizon": 5,
+    "seed": 42
+  },
+  "audit": {
+    "first": "2023-01-03",
+    "last": "2026-06-12",
+    "sessions": 832,
+    "symbols": 296,
+    "rows": 245018,
+    "matched_live_bars": 244226,
+    "eligible_rows": 207058,
+    "eligible_per_day": [
+      244,
+      251
+    ],
+    "eligible_flow_coverage": 1.0,
+    "unclassified_eligible_rows": 0,
+    "risk_warning_rows_excluded": 0,
+    "missing_quotes_in_pool": 269
+  },
+  "arms": {
+    "price": {
+      "start": "2023-09-01",
+      "end": "2026-06-12",
+      "signal_weeks": 142,
+      "ic_weeks": 141,
+      "rank_ic": 0.035107350565544856,
+      "net_return": 0.380404229681657,
+      "annualized_return": 0.12911399941602597,
+      "sharpe_zero_rf": 0.7437027198966496,
+      "max_drawdown": 0.16261586530006977,
+      "breached_limit": false,
+      "risk_halted": false,
+      "fees_cny": 96036.3421050804,
+      "filled_orders": 6083,
+      "blocked_orders": 11,
+      "one_way_turnover": 76.41489625721655,
+      "mean_exposure": 0.9035933340211987,
+      "paused_from": null
+    },
+    "price_flow": {
+      "start": "2023-09-01",
+      "end": "2026-06-12",
+      "signal_weeks": 142,
+      "ic_weeks": 141,
+      "rank_ic": 0.03932640569487104,
+      "net_return": 0.35972829074567825,
+      "annualized_return": 0.12271355252274252,
+      "sharpe_zero_rf": 0.7303749666646383,
+      "max_drawdown": 0.13776911854253338,
+      "breached_limit": false,
+      "risk_halted": false,
+      "fees_cny": 95756.27056996347,
+      "filled_orders": 6121,
+      "blocked_orders": 13,
+      "one_way_turnover": 77.49014737334396,
+      "mean_exposure": 0.9068178403429994,
+      "paused_from": null
+    }
+  },
+  "stress": {
+    "double_slippage": {
+      "price": {
+        "net_return": 0.2635954727606413,
+        "max_drawdown": 0.16862717238899882,
+        "risk_halted": false
+      },
+      "price_flow": {
+        "net_return": 0.2690782616634333,
+        "max_drawdown": 0.14455376523318209,
+        "risk_halted": false
+      }
+    },
+    "extra_session": {
+      "price": {
+        "net_return": 0.4199142370843947,
+        "max_drawdown": 0.1460863125247196,
+        "risk_halted": false
+      },
+      "price_flow": {
+        "net_return": 0.37570489268264073,
+        "max_drawdown": 0.13827618175324774,
+        "risk_halted": false
+      }
+    },
+    "zero_cost": {
+      "price": {
+        "net_return": 0.7207874707230799,
+        "max_drawdown": 0.15252966339944352,
+        "risk_halted": false
+      },
+      "price_flow": {
+        "net_return": 0.656421926232583,
+        "max_drawdown": 0.1326054825516495,
+        "risk_halted": false
+      }
+    }
+  },
+  "metrics": {
+    "price": {
+      "net_return": 0.380404229681657,
+      "max_drawdown": 0.16261586530006977,
+      "peak": "2024-11-11",
+      "trough": "2025-04-08",
+      "sharpe_zero_rf": 0.7437027198966507,
+      "annualized_return": 0.12911399941602597
+    },
+    "price_flow": {
+      "net_return": 0.35972829074567825,
+      "max_drawdown": 0.1377691185425335,
+      "peak": "2025-10-09",
+      "trough": "2025-11-24",
+      "sharpe_zero_rf": 0.7303749666646472,
+      "annualized_return": 0.12271355252274252
+    },
+    "pool_equal": {
+      "net_return": 0.1962936261920929,
+      "max_drawdown": 0.17713443023210185,
+      "peak": "2023-09-04",
+      "trough": "2024-02-05",
+      "sharpe_zero_rf": 0.4829034484039593,
+      "annualized_return": 0.06984303579188489
+    },
+    "csi300": {
+      "net_return": 0.3486645756106834,
+      "max_drawdown": 0.17187087447544402,
+      "peak": "2023-09-04",
+      "trough": "2024-02-02",
+      "sharpe_zero_rf": 0.7261622992497508,
+      "annualized_return": 0.11926372782416439
+    }
+  },
+  "years": {
+    "2023": {
+      "price": -0.01914623760498113,
+      "price_flow": -0.022987257489869295,
+      "pool_equal": -0.0893882889679063,
+      "csi300": -0.09282767797737879
+    },
+    "2024": {
+      "price": 0.2434452560579854,
+      "price_flow": 0.20073879807002148,
+      "pool_equal": 0.1551084607538129,
+      "csi300": 0.18239462886982527
+    },
+    "2025": {
+      "price": 0.06526397646668869,
+      "price_flow": 0.10821783237498162,
+      "pool_equal": 0.16994641399137755,
+      "csi300": 0.20983589125580449
+    },
+    "2026": {
+      "price": 0.06247350380466443,
+      "price_flow": 0.04587125728905361,
+      "pool_equal": -0.027889079322452326,
+      "csi300": 0.03926247542707806
+    }
+  },
+  "increment": {
+    "annualized_mean": -0.006821075977098824,
+    "ci_low": -0.06772534890366928,
+    "ci_high": 0.05845982015942985,
+    "block_days": 20,
+    "resamples": 3000,
+    "observations": 669
+  }
+}

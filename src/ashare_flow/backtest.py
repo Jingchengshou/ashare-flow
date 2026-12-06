@@ -19,7 +19,7 @@ def _fee(notional, side, config):
     return max(config.min_commission, notional * config.commission) + notional * rate
 
 
-def simulate(panel, scores, config) -> tuple[pd.DataFrame, pd.DataFrame]:
+def simulate(panel, scores, config, *, check_eligibility=True) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Simulate on a validated dense panel. All amounts are CNY.
 
     Signals expire after one open. Blocked sales retry until the next signal
@@ -131,7 +131,9 @@ def simulate(panel, scores, config) -> tuple[pd.DataFrame, pd.DataFrame]:
         )
         selection = None
         if date in signals:
-            selection = [s for s in signals[date] if quotes[s].eligible][: config.top_k]
+            selection = [s for s in signals[date] if not check_eligibility or quotes[s].eligible][
+                : config.top_k
+            ]
         previous = quotes
 
     return (
