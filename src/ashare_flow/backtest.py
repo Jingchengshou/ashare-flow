@@ -57,6 +57,8 @@ def simulate(
     fee_schedule=None,
     market_caps: pd.Series | None = None,
     restore_on: pd.Series | None = None,
+    allocation=None,
+    observe_close=None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Simulate on a validated dense panel. All amounts are CNY.
 
@@ -69,10 +71,14 @@ def simulate(
     true at a close with a rising effective cap, allow one next-open top-up
     of eligible holdings from the latest scheduled list. Otherwise buys
     require a scheduled rebalance.
+    Optional allocation maps each scheduled selection to target NAV weights at
+    the signal close. observe_close receives marked weights before new signals.
     Factor changes approximate reinvestment at the open, including cash in lieu
     of fractional shares. Exact dividends, taxes and settlement dates require a
     separate corporate-action ledger.
     """
+    if allocation is not None and restore_on is not None:
+        raise ValueError("Scheduled allocation does not support unscheduled top-ups")
     if policy is not None and hold_rank is not None:
         raise ValueError("Choose either a dynamic policy or a fixed hold_rank")
     if scores.empty or scores.duplicated(["date", "symbol"]).any():
@@ -108,6 +114,7 @@ def simulate(
     positions, pending = {}, {}
     daily, orders = [], []
     previous = {}
+    weights = None
     selection = None
     roster, additions = [], []
     start = min(signals)
@@ -132,9 +139,9 @@ def simulate(
         nav_open = cash + invested
         if selection is not None:
             pending.clear()
-            budget = nav_open * min(config.max_weight, cap / config.top_k)
             targets = {s: 0 for s in positions}
             for s in selection:
+                budget = nav_open * weights[s]
                 lot = quotes[s].lot_size
                 targets[s] = floor(budget / (quotes[s].open * lot)) * lot
         else:
@@ -209,6 +216,10 @@ def simulate(
         daily.append(
             (date, equity, cash, invested / equity if equity else 0, drawdown, cap, halted)
         )
+        if observe_close is not None:
+            observe_close(
+                date, {s: q * quotes[s].close / equity for s, q in positions.items()}, quotes
+            )
         selection = None
         additions = []
         if date in signals:
@@ -217,6 +228,16 @@ def simulate(
                 selection = select_targets(eligible, positions, config.top_k, hold_rank)
             else:
                 selection = policy(date, eligible, positions, equity, cap, rates)
+            if allocation is None:
+                weights = dict.fromkeys(selection, min(config.max_weight, cap / config.top_k))
+            else:
+                weights = dict(allocation(date, tuple(selection), quotes, cap, config))
+                if (
+                    set(weights) != set(selection)
+                    or any(not 0 <= w <= config.max_weight + 1e-12 for w in weights.values())
+                    or sum(weights.values()) > cap + 1e-12
+                ):
+                    raise ValueError("Invalid scheduled target weights")
             roster = selection
         elif restore_on is not None and restore_on.at[date] and cap > previous_cap:
             additions = [

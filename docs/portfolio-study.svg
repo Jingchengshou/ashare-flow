@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="595" viewBox="0 0 1140 595" role="img" aria-labelledby="title desc">
+<title id="title">同一套预测在三段历史的表现</title>
+<desc id="desc">2021 年 9 月至 2022 年 12 月前 30 名的五日和十日平均超额为负。两段较早历史的置信区间都跨过零。</desc>
+<rect width="1140" height="595" rx="14" fill="#f7fafc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="34" y="46" font-size="26" fill="#193750" font-weight="700" text-anchor="start">持有期从 5 天延长到 10 天，三个窗口的超额收益方向都没变</text>
+<text x="35" y="80" font-size="16" fill="#536b80" font-weight="400" text-anchor="start">量价＋资金 B2    /    预测前 30 名相对候选池的平均收益，单位为基点    /    每个窗口只比较同一批完整信号</text>
+<rect x="30.00" y="107" width="1080.00" height="45" fill="#e5edf3" rx="5"/>
+<text x="44" y="136" font-size="16" fill="#193750" font-weight="700" text-anchor="start">模拟区间</text>
+<text x="236" y="136" font-size="16" fill="#193750" font-weight="700" text-anchor="start">持有期</text>
+<text x="617" y="136" font-size="16" fill="#193750" font-weight="700" text-anchor="middle">平均超额和 95% 区间</text>
+<text x="1014" y="136" font-size="16" fill="#193750" font-weight="700" text-anchor="middle">平均超额</text>
+<line x1="356.2" y1="179.0" x2="356.2" y2="480.0" stroke="#d5e2eb" stroke-width="1"/>
+<text x="356.2" y="172" font-size="13" fill="#536b80" font-weight="400" text-anchor="middle">-120</text>
+<line x1="490.6" y1="179.0" x2="490.6" y2="480.0" stroke="#d5e2eb" stroke-width="1"/>
+<text x="490.6" y="172" font-size="13" fill="#536b80" font-weight="400" text-anchor="middle">-60</text>
+<line x1="625.0" y1="179.0" x2="625.0" y2="480.0" stroke="#849cb2" stroke-width="1.8"/>
+<text x="625.0" y="172" font-size="13" fill="#536b80" font-weight="400" text-anchor="middle">0</text>
+<line x1="759.4" y1="179.0" x2="759.4" y2="480.0" stroke="#d5e2eb" stroke-width="1"/>
+<text x="759.4" y="172" font-size="13" fill="#536b80" font-weight="400" text-anchor="middle">+60</text>
+<line x1="893.8" y1="179.0" x2="893.8" y2="480.0" stroke="#d5e2eb" stroke-width="1"/>
+<text x="893.8" y="172" font-size="13" fill="#536b80" font-weight="400" text-anchor="middle">+120</text>
+<text x="44" y="226" font-size="16" fill="#193750" font-weight="600" text-anchor="start">2019.09 – 2020.12</text>
+<text x="45" y="251" font-size="14" fill="#536b80" font-weight="400" text-anchor="start">66 个完整周</text>
+<text x="255" y="216" font-size="15" fill="#193750" font-weight="500" text-anchor="middle">5 日</text>
+<line x1="595.8" y1="211.0" x2="756.7" y2="211.0" stroke="#08786d" stroke-width="2.4"/>
+<line x1="595.8" y1="205.0" x2="595.8" y2="217.0" stroke="#08786d" stroke-width="1.8"/>
+<line x1="756.7" y1="205.0" x2="756.7" y2="217.0" stroke="#08786d" stroke-width="1.8"/>
+<circle cx="674.5" cy="211" r="6.5" fill="#08786d" stroke="#f7fafc" stroke-width="1.2"/>
+<text x="1016" y="217" font-size="18" fill="#08786d" font-weight="700" text-anchor="middle">+22.08</text>
+<text x="255" y="253" font-size="15" fill="#193750" font-weight="500" text-anchor="middle">10 日</text>
+<line x1="594.4" y1="248.0" x2="887.1" y2="248.0" stroke="#08786d" stroke-width="2.4"/>
+<line x1="594.4" y1="242.0" x2="594.4" y2="254.0" stroke="#08786d" stroke-width="1.8"/>
+<line x1="887.1" y1="242.0" x2="887.1" y2="254.0" stroke="#08786d" stroke-width="1.8"/>
+<circle cx="738.4" cy="248" r="6.5" fill="#08786d" stroke="#f7fafc" stroke-width="1.2"/>
+<text x="1016" y="254" font-size="18" fill="#08786d" font-weight="700" text-anchor="middle">+50.62</text>
+<line x1="34.0" y1="279.0" x2="1106.0" y2="279.0" stroke="#d5e2eb" stroke-width="1"/>
+<text x="44" y="326" font-size="16" fill="#193750" font-weight="600" text-anchor="start">2021.09 – 2022.12</text>
+<text x="45" y="351" font-size="14" fill="#536b80" font-weight="400" text-anchor="start">65 个完整周</text>
+<text x="255" y="316" font-size="15" fill="#193750" font-weight="500" text-anchor="middle">5 日</text>
+<line x1="441.2" y1="311.0" x2="682.9" y2="311.0" stroke="#b64b31" stroke-width="2.4"/>
+<line x1="441.2" y1="305.0" x2="441.2" y2="317.0" stroke="#b64b31" stroke-width="1.8"/>
+<line x1="682.9" y1="305.0" x2="682.9" y2="317.0" stroke="#b64b31" stroke-width="1.8"/>
+<circle cx="576.4" cy="311" r="6.5" fill="#b64b31" stroke="#f7fafc" stroke-width="1.2"/>
+<text x="1016" y="317" font-size="18" fill="#b64b31" font-weight="700" text-anchor="middle">-21.70</text>
+<text x="255" y="353" font-size="15" fill="#193750" font-weight="500" text-anchor="middle">10 日</text>
+<line x1="356.1" y1="348.0" x2="668.8" y2="348.0" stroke="#b64b31" stroke-width="2.4"/>
+<line x1="356.1" y1="342.0" x2="356.1" y2="354.0" stroke="#b64b31" stroke-width="1.8"/>
+<line x1="668.8" y1="342.0" x2="668.8" y2="354.0" stroke="#b64b31" stroke-width="1.8"/>
+<circle cx="534.8" cy="348" r="6.5" fill="#b64b31" stroke="#f7fafc" stroke-width="1.2"/>
+<text x="1016" y="354" font-size="18" fill="#b64b31" font-weight="700" text-anchor="middle">-40.28</text>
+<line x1="34.0" y1="379.0" x2="1106.0" y2="379.0" stroke="#d5e2eb" stroke-width="1"/>
+<text x="44" y="426" font-size="16" fill="#193750" font-weight="600" text-anchor="start">2023.09 – 2026.06</text>
+<text x="45" y="451" font-size="14" fill="#536b80" font-weight="400" text-anchor="start">140 个完整周</text>
+<text x="255" y="416" font-size="15" fill="#193750" font-weight="500" text-anchor="middle">5 日</text>
+<line x1="640.2" y1="411.0" x2="756.7" y2="411.0" stroke="#08786d" stroke-width="2.4"/>
+<line x1="640.2" y1="405.0" x2="640.2" y2="417.0" stroke="#08786d" stroke-width="1.8"/>
+<line x1="756.7" y1="405.0" x2="756.7" y2="417.0" stroke="#08786d" stroke-width="1.8"/>
+<circle cx="696.8" cy="411" r="6.5" fill="#08786d" stroke="#f7fafc" stroke-width="1.2"/>
+<text x="1016" y="417" font-size="18" fill="#08786d" font-weight="700" text-anchor="middle">+32.06</text>
+<text x="255" y="453" font-size="15" fill="#193750" font-weight="500" text-anchor="middle">10 日</text>
+<line x1="657.9" y1="448.0" x2="889.1" y2="448.0" stroke="#08786d" stroke-width="2.4"/>
+<line x1="657.9" y1="442.0" x2="657.9" y2="454.0" stroke="#08786d" stroke-width="1.8"/>
+<line x1="889.1" y1="442.0" x2="889.1" y2="454.0" stroke="#08786d" stroke-width="1.8"/>
+<circle cx="771.2" cy="448" r="6.5" fill="#08786d" stroke="#f7fafc" stroke-width="1.2"/>
+<text x="1016" y="454" font-size="18" fill="#08786d" font-weight="700" text-anchor="middle">+65.27</text>
+<line x1="34.0" y1="479.0" x2="1106.0" y2="479.0" stroke="#d5e2eb" stroke-width="1"/>
+<text x="35" y="524" font-size="16" fill="#193750" font-weight="600" text-anchor="start">2021–2022 年窗口两个期限的点估计均为负，但区间都跨零，无法确定负向关系会持续。</text>
+<text x="35" y="561" font-size="14" fill="#536b80" font-weight="400" text-anchor="start">圆点为周均值，线段为连续 4 周分块重采样的 95% 区间。1 个基点等于 0.01%。本图不含持仓缓冲、风控和交易成本。</text>
+</g>
+</svg>

@@ -1,4 +1,4 @@
-"""Offline adapter for the 2021–26 CSI 300 main-board research sample.
+"""Offline adapter for the 2016–26 CSI 300 main-board research sample.
 
 No network, credentials, or live orders. See docs/first-study.md for source
 versions. This adapter expects the documented archive layout and date range.
@@ -15,6 +15,7 @@ from .data import COLUMNS, FLOWS, PRICES, validate_panel
 # Exchanged A shares become tradable on these dates. Retain the claim under
 # its old key for liquidation only, valued with the successor's quotes.
 EXCHANGES = {
+    "600005.SH": ("2017-02-27", "600019.SH", 0.56),
     "600068.SH": ("2021-09-28", "601868.SH", 4.4337),
     "600837.SH": ("2025-03-17", "601211.SH", 0.62),
     "601989.SH": ("2025-09-16", "600150.SH", 0.1339),
@@ -140,6 +141,9 @@ def load_study(root: Path, qlib_zip: Path, *, start=20230103, end=20260612):
             raise ValueError(f"Independent archive differs on {field}")
     if df.loc[live, PRICES + ["amount"]].isna().any().any():
         raise ValueError("Unexpected partial daily quote")
+    # Ignore orphan order-flow records only after both quote archives agree.
+    orphan = ~live & df[FLOWS].fillna(0).ne(0).any(axis=1)
+    df.loc[orphan, FLOWS] = np.nan
     df["adj_factor"] = ref.factor.where(live).groupby(level="symbol").ffill()
     df["industry"] = ref.industry
     # Never assign unrelated stocks to a single 'unknown' peer group.
@@ -180,4 +184,6 @@ def load_study(root: Path, qlib_zip: Path, *, start=20230103, end=20260612):
         "risk_warning_rows_excluded": int((membership.values.ravel() & ref.st).sum()),
         "missing_quotes_in_pool": int((membership.values.ravel() & ~live).sum()),
     }
+    if orphan.any():
+        audit["orphan_flows_excluded"] = int(orphan.sum())
     return panel, audit
