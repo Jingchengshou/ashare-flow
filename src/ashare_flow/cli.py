@@ -49,12 +49,13 @@ def evaluate(scores, frame, daily, orders, cfg):
     return summary, ic
 
 
-def run_experiment(panel, cfg, out, source):
+def run_experiment(panel, cfg, out, source, *, hold_rank=None):
     frame = label_panel(build_features(panel), cfg.horizon)
     if out.exists() and (not out.is_dir() or any(out.iterdir())):
         raise ValueError(f"Use a new or empty output directory: {out}")
     report = {
         "source": source,
+        "hold_rank": hold_rank,
         "config": asdict(cfg),
         "rows": len(frame),
         "symbols": int(frame.symbol.nunique()),
@@ -63,7 +64,7 @@ def run_experiment(panel, cfg, out, source):
     tables = {}
     for name, use_flow in (("price", False), ("price_flow", True)):
         scores = walk_forward(frame, cfg, with_flow=use_flow)
-        daily, orders = simulate(panel, scores, cfg)
+        daily, orders = simulate(panel, scores, cfg, hold_rank=hold_rank)
         summary, ic = evaluate(scores, frame, daily, orders, cfg)
         report["results"][name] = summary
         tables[name] = {"scores": scores, "daily": daily, "orders": orders, "ic": ic}
@@ -89,12 +90,15 @@ def main(argv=None):
     source.add_argument("--csv", type=Path, help="Validated daily panel in CNY")
     parser.add_argument("--config", type=Path, help="TOML settings (otherwise built-in defaults)")
     parser.add_argument("--out", type=Path, required=True, help="New or empty output directory")
+    parser.add_argument(
+        "--hold-rank", type=int, help="Keep existing positions through this rank (default: top_k)"
+    )
     args = parser.parse_args(argv)
     try:
         cfg = Config.load(args.config)
         panel = make_demo(seed=cfg.seed) if args.demo else load_panel(args.csv)
         label = "synthetic" if args.demo else "user_csv"
-        result = run_experiment(panel, cfg, args.out, label)
+        result = run_experiment(panel, cfg, args.out, label, hold_rank=args.hold_rank)
     except (ValueError, TypeError, OSError) as err:
         parser.error(str(err))
     if args.demo:

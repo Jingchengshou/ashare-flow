@@ -19,9 +19,33 @@ def _fee(notional, side, config):
     return max(config.min_commission, notional * config.commission) + notional * rate
 
 
-def simulate(panel, scores, config, *, check_eligibility=True) -> tuple[pd.DataFrame, pd.DataFrame]:
+def select_targets(ranked, positions, top_k, hold_rank=None):
+    """Retain real positions inside the exit rank, fill vacancies from top K.
+
+    Keep score order for execution, even when some names were retained.
+    A rejected buy is not a position. With no buffer, use the original top K.
+    """
+    if hold_rank is None:
+        return ranked[:top_k]
+    if type(hold_rank) is not int or hold_rank < top_k:
+        raise ValueError("hold_rank must be an integer >= top_k")
+    leaders = ranked[:hold_rank]
+    keep = [s for s in leaders if positions.get(s, 0) > 0][:top_k]
+    selected = set(keep)
+    for s in ranked[:top_k]:
+        if len(selected) == top_k:
+            break
+        selected.add(s)
+    return [s for s in leaders if s in selected]
+
+
+def simulate(
+    panel, scores, config, *, check_eligibility=True, hold_rank=None
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Simulate on a validated dense panel. All amounts are CNY.
 
+    hold_rank only changes membership. Kept names still rebalance to the
+    same risk-scaled target weights and can be reduced by the risk overlay.
     Signals expire after one open. Blocked sales retry until the next signal
     supersedes them. Risk reductions also run between scheduled rebalances.
     Factor changes approximate reinvestment at the open, including cash in lieu
@@ -131,9 +155,8 @@ def simulate(panel, scores, config, *, check_eligibility=True) -> tuple[pd.DataF
         )
         selection = None
         if date in signals:
-            selection = [s for s in signals[date] if not check_eligibility or quotes[s].eligible][
-                : config.top_k
-            ]
+            eligible = [s for s in signals[date] if not check_eligibility or quotes[s].eligible]
+            selection = select_targets(eligible, positions, config.top_k, hold_rank)
         previous = quotes
 
     return (

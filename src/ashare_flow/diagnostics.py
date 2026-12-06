@@ -48,7 +48,9 @@ def _metrics(nav: pd.Series, returns: pd.Series) -> dict:
     }
 
 
-def compare_curves(curves: pd.DataFrame, *, seed: int = 42) -> dict:
+def compare_curves(
+    curves: pd.DataFrame, *, seed: int = 42, pair: tuple[str, str] = ("price", "price_flow")
+) -> dict:
     """Compare aligned daily NAV columns, including a shared initial valuation.
 
     All returns and positive drawdown magnitudes are fractions (0.01 equals 1%).
@@ -58,9 +60,10 @@ def compare_curves(curves: pd.DataFrame, *, seed: int = 42) -> dict:
     The increment is 252 times the arithmetic mean of price_flow minus price
     daily returns. The 95% moving-block percentile interval uses 3,000 draws
     of 20-session blocks and is omitted for fewer than 40 observed returns.
+    Override pair=(reference, variant) to measure variant minus reference.
     """
-    if curves.empty or not {"price", "price_flow"}.issubset(curves.columns):
-        raise ValueError("Expected nonempty daily curves with price and price_flow")
+    if curves.empty or len(set(pair)) != 2 or not set(pair).issubset(curves.columns):
+        raise ValueError(f"Expected nonempty daily curves for {pair}")
     dates = curves.index
     if (
         not isinstance(dates, pd.DatetimeIndex)
@@ -78,7 +81,7 @@ def compare_curves(curves: pd.DataFrame, *, seed: int = 42) -> dict:
 
     returns = nav.pct_change(fill_method=None).iloc[1:]
     years = (1 + returns).groupby(returns.index.year).prod() - 1
-    gap = returns["price_flow"] - returns["price"]
+    gap = returns[pair[1]] - returns[pair[0]]
     return {
         "metrics": {name: _metrics(nav[name], returns[name]) for name in nav},
         "years": {str(year): row.to_dict() for year, row in years.iterrows()},
