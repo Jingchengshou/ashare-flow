@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="595" viewBox="0 0 1140 595" role="img" aria-labelledby="title desc">
+<title id="title">行业因子在三个历史区间的收益增量</title>
+<desc id="desc">加入全部行业信号后，新增历史窗口累计多赚7.97个百分点，较早窗口少亏0.98个百分点，原区间少赚29.92个百分点。</desc>
+<rect width="1140" height="595" rx="14" fill="#f7fafc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="34" y="46" font-size="26" fill="#193750" font-weight="700" text-anchor="start">联合模型在两个早期窗口改善收益，在原区间落后近 30 个百分点</text>
+<text x="35" y="79" font-size="16" fill="#536b80" font-weight="400" text-anchor="start">量价＋资金 B2   /   较原模型 S0 的累计净收益变化，单位为百分点   /   单边 5 个基点滑点</text>
+<rect x="28.00" y="108" width="1084.00" height="86" fill="#e5edf3" rx="5"/>
+<text x="46" y="144" font-size="17" fill="#193750" font-weight="700" text-anchor="start">新增信号</text>
+<text x="46" y="175" font-size="14" fill="#536b80" font-weight="400" text-anchor="start">同期 S0 净收益</text>
+<rect x="28.00" y="406" width="1084.00" height="62" fill="#e6eff6" rx="4"/>
+<text x="45" y="246" font-size="16" fill="#34548b" font-weight="700" text-anchor="start">S1</text>
+<text x="84" y="246" font-size="16" fill="#193750" font-weight="600" text-anchor="start">行业强度</text>
+<text x="45" y="312" font-size="16" fill="#34548b" font-weight="700" text-anchor="start">S2</text>
+<text x="84" y="312" font-size="16" fill="#193750" font-weight="600" text-anchor="start">行业资金</text>
+<text x="45" y="378" font-size="16" fill="#34548b" font-weight="700" text-anchor="start">S3</text>
+<text x="84" y="378" font-size="16" fill="#193750" font-weight="600" text-anchor="start">个股共振</text>
+<text x="45" y="444" font-size="16" fill="#34548b" font-weight="700" text-anchor="start">S4</text>
+<text x="84" y="444" font-size="16" fill="#193750" font-weight="600" text-anchor="start">三组联合</text>
+<text x="331" y="143" font-size="17" fill="#193750" font-weight="700" text-anchor="middle">2019.09 – 2020.12</text>
+<text x="331" y="175" font-size="16" fill="#536b80" font-weight="500" text-anchor="middle">+11.56%</text>
+<rect x="175.00" y="123" width="1.00" height="350" fill="#d5e2eb" rx="2"/>
+<rect x="386.00" y="208" width="1.00" height="258" fill="#a2b5c4" rx="2"/>
+<text x="386" y="489" font-size="13" fill="#536b80" font-weight="500" text-anchor="middle">0</text>
+<rect x="386.00" y="231" width="12.91" height="18" fill="#08786d" rx="2"/>
+<text x="405.9112712011391" y="245" font-size="15" fill="#08786d" font-weight="700" text-anchor="start">+3.00</text>
+<rect x="386.00" y="297" width="23.52" height="18" fill="#08786d" rx="2"/>
+<text x="416.52309643137716" y="311" font-size="15" fill="#08786d" font-weight="700" text-anchor="start">+5.47</text>
+<rect x="340.88" y="363" width="45.12" height="18" fill="#b64b31" rx="2"/>
+<text x="333.88014655975604" y="377" font-size="15" fill="#b64b31" font-weight="700" text-anchor="end">-10.49</text>
+<rect x="386.00" y="429" width="34.27" height="18" fill="#08786d" rx="2"/>
+<text x="427.2729079355968" y="443" font-size="15" fill="#08786d" font-weight="700" text-anchor="start">+7.97</text>
+<text x="643" y="143" font-size="17" fill="#193750" font-weight="700" text-anchor="middle">2021.09 – 2022.12</text>
+<text x="643" y="175" font-size="16" fill="#536b80" font-weight="500" text-anchor="middle">-17.75%</text>
+<rect x="487.00" y="123" width="1.00" height="350" fill="#d5e2eb" rx="2"/>
+<rect x="698.00" y="208" width="1.00" height="258" fill="#a2b5c4" rx="2"/>
+<text x="698" y="489" font-size="13" fill="#536b80" font-weight="500" text-anchor="middle">0</text>
+<rect x="698.00" y="231" width="9.45" height="18" fill="#08786d" rx="2"/>
+<text x="714.4472583721965" y="245" font-size="15" fill="#08786d" font-weight="700" text-anchor="start">+2.20</text>
+<rect x="698.00" y="297" width="11.82" height="18" fill="#08786d" rx="2"/>
+<text x="716.8182353862928" y="311" font-size="15" fill="#08786d" font-weight="700" text-anchor="start">+2.75</text>
+<rect x="698.00" y="363" width="10.20" height="18" fill="#08786d" rx="2"/>
+<text x="715.1972726294969" y="377" font-size="15" fill="#08786d" font-weight="700" text-anchor="start">+2.37</text>
+<rect x="698.00" y="429" width="4.22" height="18" fill="#08786d" rx="2"/>
+<text x="709.2229120446499" y="443" font-size="15" fill="#08786d" font-weight="700" text-anchor="start">+0.98</text>
+<text x="955" y="143" font-size="17" fill="#193750" font-weight="700" text-anchor="middle">2023.09 – 2026.06</text>
+<text x="955" y="175" font-size="16" fill="#536b80" font-weight="500" text-anchor="middle">+60.34%</text>
+<rect x="799.00" y="123" width="1.00" height="350" fill="#d5e2eb" rx="2"/>
+<rect x="1010.00" y="208" width="1.00" height="258" fill="#a2b5c4" rx="2"/>
+<text x="1010" y="489" font-size="13" fill="#536b80" font-weight="500" text-anchor="middle">0</text>
+<rect x="928.59" y="231" width="81.41" height="18" fill="#b64b31" rx="2"/>
+<text x="921.5899224176196" y="245" font-size="15" fill="#b64b31" font-weight="700" text-anchor="end">-18.93</text>
+<rect x="852.81" y="297" width="157.19" height="18" fill="#b64b31" rx="2"/>
+<text x="845.8108546674067" y="311" font-size="15" fill="#b64b31" font-weight="700" text-anchor="end">-36.56</text>
+<rect x="923.13" y="363" width="86.87" height="18" fill="#b64b31" rx="2"/>
+<text x="916.1317522394613" y="377" font-size="15" fill="#b64b31" font-weight="700" text-anchor="end">-20.20</text>
+<rect x="881.35" y="429" width="128.65" height="18" fill="#b64b31" rx="2"/>
+<text x="874.3545784435639" y="443" font-size="15" fill="#b64b31" font-weight="700" text-anchor="end">-29.92</text>
+<rect x="30.00" y="505" width="1080.00" height="1" fill="#d5e2eb" rx="2"/>
+<text x="35" y="540" font-size="16" fill="#193750" font-weight="600" text-anchor="start">原区间加入全部九个字段后，累计净收益从 60.34% 降至 30.42%，同期最大回撤从 16.04% 缩至 14.67%。</text>
+<text x="35" y="570" font-size="14" fill="#536b80" font-weight="400" text-anchor="start">三个窗口分别从现金开始，持续时长不同。每根条形均以同窗基线为零，右侧代表改善，左侧代表下降。</text>
+</g>
+</svg>

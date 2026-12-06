@@ -7,6 +7,7 @@ from .config import Config
 from .factor_blocks import BLOCKS
 from .features import BASE_FEATURES, FLOW_FEATURES
 from .objectives import OBJECTIVES, fit_objective
+from .sector_blocks import SECTORS
 
 
 def label_panel(features: pd.DataFrame, horizon: int) -> pd.DataFrame:
@@ -26,11 +27,17 @@ def walk_forward(
     """Re-fit on mature daily labels only. Predict on each week's last session."""
     if objective not in (*OBJECTIVES, "downside"):
         raise ValueError("Choose a fitted objective from M0 through M3 or downside")
-    if block != "F0" and block not in BLOCKS:
-        raise ValueError("Expected a single registered feature block or F0")
-    if block == "F1" and not with_flow:
-        raise ValueError("Flow persistence requires the price-plus-flow model")
-    cols = BASE_FEATURES + (FLOW_FEATURES if with_flow else []) + BLOCKS.get(block, [])
+    if block not in ("F0", "S0") and block not in BLOCKS and block not in SECTORS:
+        raise ValueError("Expected a single registered feature block or baseline")
+    if block in ("F1", "S2", "S3", "S4") and not with_flow:
+        raise ValueError(
+            "Flow persistence and sector flow signals require the price-plus-flow model"
+        )
+    cols = (
+        BASE_FEATURES
+        + (FLOW_FEATURES if with_flow else [])
+        + BLOCKS.get(block, SECTORS.get(block, []))
+    )
     dates = pd.DatetimeIndex(frame.date.unique()).sort_values()
     weeks = dates.to_period("W-FRI")
     signals = np.flatnonzero(weeks[:-1] != weeks[1:])

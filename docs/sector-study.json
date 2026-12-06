@@ -1,0 +1,2012 @@
+{
+  "config": {
+    "initial_cash": 1000000,
+    "top_k": 30,
+    "max_weight": 0.05,
+    "drawdown_limit": 0.3,
+    "commission": 0.00025,
+    "min_commission": 5.0,
+    "transfer_fee": 1e-05,
+    "stamp_tax": 0.0005,
+    "slippage_bps": 5.0,
+    "train_days": 126,
+    "refit_weeks": 4,
+    "horizon": 5,
+    "seed": 42
+  },
+  "features": {
+    "S1": [
+      "sector_excess_5d",
+      "sector_excess_20d",
+      "sector_up_share_5d"
+    ],
+    "S2": [
+      "sector_flow_5d",
+      "sector_flow_20d",
+      "sector_inflow_share_5d"
+    ],
+    "S3": [
+      "joint_excess_5d",
+      "joint_flow_5d",
+      "joint_strength_5d"
+    ],
+    "S4": [
+      "sector_excess_5d",
+      "sector_excess_20d",
+      "sector_up_share_5d",
+      "sector_flow_5d",
+      "sector_flow_20d",
+      "sector_inflow_share_5d",
+      "joint_excess_5d",
+      "joint_flow_5d",
+      "joint_strength_5d"
+    ]
+  },
+  "primary_pair": [
+    "S0",
+    "S4"
+  ],
+  "audit": {
+    "original": {
+      "first": "2023-01-03",
+      "last": "2026-06-12",
+      "sessions": 832,
+      "symbols": 296,
+      "rows": 245018,
+      "matched_live_bars": 244226,
+      "eligible_rows": 207058,
+      "eligible_per_day": [
+        244,
+        251
+      ],
+      "eligible_flow_coverage": 1.0,
+      "unclassified_eligible_rows": 0,
+      "risk_warning_rows_excluded": 0,
+      "missing_quotes_in_pool": 269
+    },
+    "later": {
+      "first": "2026-06-15",
+      "last": "2026-09-30",
+      "sessions": 76,
+      "new_symbols": 11,
+      "warmup_sessions": 21,
+      "eligible_per_day": [
+        243,
+        246
+      ],
+      "eligible_rows": 18669,
+      "missing_quotes_in_pool": 27,
+      "risk_warning_rows_excluded": 0,
+      "overlap_bars": 6174,
+      "max_amount_relative_error": 1.017325674812497e-07,
+      "amount_formula": "volume * vwap * 100",
+      "membership_lag": 1,
+      "flow_available": false
+    },
+    "earlier": {
+      "first": "2021-01-04",
+      "last": "2022-12-30",
+      "sessions": 485,
+      "symbols": 323,
+      "rows": 155324,
+      "matched_live_bars": 154847,
+      "eligible_rows": 127085,
+      "eligible_per_day": [
+        249,
+        277
+      ],
+      "eligible_flow_coverage": 0.999976393752213,
+      "unclassified_eligible_rows": 679,
+      "risk_warning_rows_excluded": 39,
+      "missing_quotes_in_pool": 139
+    },
+    "holdout": {
+      "first": "2019-01-02",
+      "last": "2020-12-31",
+      "sessions": 487,
+      "symbols": 333,
+      "rows": 160552,
+      "matched_live_bars": 159653,
+      "eligible_rows": 137081,
+      "eligible_per_day": [
+        278,
+        283
+      ],
+      "eligible_flow_coverage": 1.0,
+      "unclassified_eligible_rows": 2305,
+      "risk_warning_rows_excluded": 209,
+      "missing_quotes_in_pool": 298
+    }
+  },
+  "original": {
+    "start": "2023-09-01",
+    "end": "2026-06-12",
+    "index_return": 0.3486645756106834,
+    "arms": {
+      "price": {
+        "rule": "B1",
+        "baseline_verified": true,
+        "blocks": {
+          "S0": {
+            "score_sha256": "9a55d4fbc5ec43cf3089c29213a01b260f429424b4f527318d1afdb23802ba24",
+            "prediction": {
+              "rank_ic": 0.035107350565544856,
+              "top_hit": 0.509692671394799,
+              "top_excess": 0.003610633471255824,
+              "precision_at_k": 0.12151300236406619,
+              "ndcg_at_k": 0.23779168854300223,
+              "max_sector_share": 0.27352245862884156,
+              "sector_hhi": 0.15016548463356974,
+              "unknown_share": 0.0,
+              "weeks": 141,
+              "ic_delta": 0.0,
+              "ic_delta_ci": [
+                0.0,
+                0.0
+              ],
+              "ic_weeks": 141,
+              "top_excess_delta": 0.0,
+              "top_excess_delta_ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "coverage": {},
+            "base": {
+              "turnover": 62.42128230228207,
+              "annualized_turnover": 23.5129493874067,
+              "filled_orders": 5365,
+              "fees_cny": 84224.2551904799,
+              "slippage_cny": 76736.71088499164,
+              "cost_cny": 160960.96607547154,
+              "mean_exposure": 0.9188347631004354,
+              "risk_halted": false,
+              "net_return": 0.5370325641610598,
+              "max_drawdown": 0.15645413872573344,
+              "peak": "2024-11-07",
+              "trough": "2025-04-08",
+              "sharpe_zero_rf": 0.9492152230862666,
+              "annualized_return": 0.17576378623357924
+            },
+            "double_slippage": {
+              "turnover": 60.74690462574616,
+              "annualized_turnover": 22.882242101177926,
+              "filled_orders": 5353,
+              "fees_cny": 78642.8964696414,
+              "slippage_cny": 142361.50010999205,
+              "cost_cny": 221004.39657963347,
+              "mean_exposure": 0.8987090434171416,
+              "risk_halted": false,
+              "net_return": 0.39267647869252786,
+              "max_drawdown": 0.16253813439565679,
+              "peak": "2024-11-07",
+              "trough": "2025-04-08",
+              "sharpe_zero_rf": 0.7566936712891181,
+              "annualized_return": 0.13288477660130726
+            }
+          },
+          "S1": {
+            "score_sha256": "e10bafe46c492c5a8bfb9e0c9c19bfcfdd9427a567b7fead142130e873123666",
+            "prediction": {
+              "rank_ic": 0.037030252929530404,
+              "top_hit": 0.5115839243498818,
+              "top_excess": 0.002784802462674611,
+              "precision_at_k": 0.11820330969267137,
+              "ndcg_at_k": 0.23541866060222583,
+              "max_sector_share": 0.3366430260047281,
+              "sector_hhi": 0.20110323089046492,
+              "unknown_share": 0.0,
+              "weeks": 141,
+              "ic_delta": 0.0019229023639855479,
+              "ic_delta_ci": [
+                -0.013071361487583186,
+                0.015993553088927207
+              ],
+              "ic_weeks": 141,
+              "top_excess_delta": -0.0008258310085812134,
+              "top_excess_delta_ci": [
+                -0.002941936916366381,
+                0.0010896617071442397
+              ]
+            },
+            "coverage": {
+              "sector_excess_5d": 0.98168228532601,
+              "sector_excess_20d": 0.98168228532601,
+              "sector_up_share_5d": 0.98168228532601
+            },
+            "base": {
+              "turnover": 64.41817947632265,
+              "annualized_turnover": 24.26514383861481,
+              "filled_orders": 5888,
+              "fees_cny": 78586.87544840296,
+              "slippage_cny": 70201.7119549924,
+              "cost_cny": 148788.58740339536,
+              "mean_exposure": 0.8737912513342375,
+              "risk_halted": false,
+              "net_return": 0.3302579841122322,
+              "max_drawdown": 0.16339568007376137,
+              "peak": "2024-10-08",
+              "trough": "2025-04-30",
+              "sharpe_zero_rf": 0.7005712219482649,
+              "annualized_return": 0.11348498523009742
+            },
+            "double_slippage": {
+              "turnover": 62.73080169060488,
+              "annualized_turnover": 23.62953965027269,
+              "filled_orders": 5737,
+              "fees_cny": 73738.9582533593,
+              "slippage_cny": 131692.52506999267,
+              "cost_cny": 205431.48332335197,
+              "mean_exposure": 0.8529048372987402,
+              "risk_halted": false,
+              "net_return": 0.2285876189594409,
+              "max_drawdown": 0.1725941489175835,
+              "peak": "2024-10-08",
+              "trough": "2025-04-30",
+              "sharpe_zero_rf": 0.5345881212931922,
+              "annualized_return": 0.08063156006306249
+            }
+          }
+        },
+        "signal_weeks": 142,
+        "base_increment": {
+          "S1": {
+            "annualized_mean": -0.05695244751145947,
+            "ci_low": -0.18798315167108917,
+            "ci_high": 0.047866624917765284,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 669
+          }
+        },
+        "double_slippage_increment": {
+          "S1": {
+            "annualized_mean": -0.04992307675523353,
+            "ci_low": -0.18054890321408307,
+            "ci_high": 0.05065338890413524,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 669
+          }
+        }
+      },
+      "price_flow": {
+        "rule": "B2",
+        "baseline_verified": true,
+        "blocks": {
+          "S0": {
+            "score_sha256": "7f418e04d00bea517dd4ac1fb9c6b0829feb9429be74985c5f2e8ae184190b86",
+            "prediction": {
+              "rank_ic": 0.03932640569487104,
+              "top_hit": 0.5141843971631206,
+              "top_excess": 0.003064534151176763,
+              "precision_at_k": 0.1193853427895981,
+              "ndcg_at_k": 0.2374038442037883,
+              "max_sector_share": 0.27328605200945627,
+              "sector_hhi": 0.15040189125295508,
+              "unknown_share": 0.0,
+              "weeks": 141,
+              "ic_delta": 0.0,
+              "ic_delta_ci": [
+                0.0,
+                0.0
+              ],
+              "ic_weeks": 141,
+              "top_excess_delta": 0.0,
+              "top_excess_delta_ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "coverage": {},
+            "base": {
+              "turnover": 50.92442738523908,
+              "annualized_turnover": 19.182295517309786,
+              "filled_orders": 5008,
+              "fees_cny": 70050.5501158227,
+              "slippage_cny": 61472.422354993265,
+              "cost_cny": 131522.97247081596,
+              "mean_exposure": 0.8938014234787925,
+              "risk_halted": false,
+              "net_return": 0.6034236525387453,
+              "max_drawdown": 0.16035085158858797,
+              "peak": "2024-11-11",
+              "trough": "2025-04-08",
+              "sharpe_zero_rf": 1.0504891402305052,
+              "annualized_return": 0.1946423854340038
+            },
+            "double_slippage": {
+              "turnover": 51.239624796723604,
+              "annualized_turnover": 19.30102458710665,
+              "filled_orders": 4974,
+              "fees_cny": 69803.5003932364,
+              "slippage_cny": 122646.88110999326,
+              "cost_cny": 192450.38150322967,
+              "mean_exposure": 0.9042110633053755,
+              "risk_halted": false,
+              "net_return": 0.5831228166454123,
+              "max_drawdown": 0.1570427160077683,
+              "peak": "2024-11-11",
+              "trough": "2025-04-08",
+              "sharpe_zero_rf": 1.0291303047180436,
+              "annualized_return": 0.18892233210856735
+            }
+          },
+          "S1": {
+            "score_sha256": "b1527ff453e709ebeb8e959ef238781b27a86e51778d0b8d9901da26b458bb99",
+            "prediction": {
+              "rank_ic": 0.03723875565640654,
+              "top_hit": 0.515130023640662,
+              "top_excess": 0.0030463628539936045,
+              "precision_at_k": 0.11962174940898343,
+              "ndcg_at_k": 0.23915724753082748,
+              "max_sector_share": 0.34089834515366435,
+              "sector_hhi": 0.20211189913317573,
+              "unknown_share": 0.0,
+              "weeks": 141,
+              "ic_delta": -0.002087650038464507,
+              "ic_delta_ci": [
+                -0.015740452567503612,
+                0.012115320856641763
+              ],
+              "ic_weeks": 141,
+              "top_excess_delta": -1.8171297183158442e-05,
+              "top_excess_delta_ci": [
+                -0.002043474148223857,
+                0.0019900767026709044
+              ]
+            },
+            "coverage": {
+              "sector_excess_5d": 0.98168228532601,
+              "sector_excess_20d": 0.98168228532601,
+              "sector_up_share_5d": 0.98168228532601
+            },
+            "base": {
+              "turnover": 54.06934484523931,
+              "annualized_turnover": 20.366928103139468,
+              "filled_orders": 5046,
+              "fees_cny": 68371.42293043935,
+              "slippage_cny": 60395.417314993334,
+              "cost_cny": 128766.84024543269,
+              "mean_exposure": 0.9031088246848614,
+              "risk_halted": false,
+              "net_return": 0.41409789071925607,
+              "max_drawdown": 0.1389467925144936,
+              "peak": "2024-10-08",
+              "trough": "2025-04-07",
+              "sharpe_zero_rf": 0.8204788793014293,
+              "annualized_return": 0.1394174107705275
+            },
+            "double_slippage": {
+              "turnover": 53.53626155274264,
+              "annualized_turnover": 20.166125427938933,
+              "filled_orders": 5148,
+              "fees_cny": 65912.8580962026,
+              "slippage_cny": 115234.37823999369,
+              "cost_cny": 181147.2363361963,
+              "mean_exposure": 0.8851174069983035,
+              "risk_halted": false,
+              "net_return": 0.3030896430088956,
+              "max_drawdown": 0.15409969447593908,
+              "peak": "2024-10-08",
+              "trough": "2025-04-07",
+              "sharpe_zero_rf": 0.6537391166606793,
+              "annualized_return": 0.104863692676058
+            }
+          },
+          "S2": {
+            "score_sha256": "48d7ccb6e4933bb3abd7344bb245620d519209c3d6d065624d1f55a40c1231a4",
+            "prediction": {
+              "rank_ic": 0.03956850362140407,
+              "top_hit": 0.48983451536643025,
+              "top_excess": 0.0013421618291802823,
+              "precision_at_k": 0.1127659574468085,
+              "ndcg_at_k": 0.2230531056423969,
+              "max_sector_share": 0.30141843971631205,
+              "sector_hhi": 0.1711111111111111,
+              "unknown_share": 0.0,
+              "weeks": 141,
+              "ic_delta": 0.000242097926533029,
+              "ic_delta_ci": [
+                -0.013332210521729608,
+                0.016565593982384587
+              ],
+              "ic_weeks": 141,
+              "top_excess_delta": -0.0017223723219964803,
+              "top_excess_delta_ci": [
+                -0.0034539109593260584,
+                -2.9408855452626586e-05
+              ]
+            },
+            "coverage": {
+              "sector_flow_5d": 0.98168228532601,
+              "sector_flow_20d": 0.98168228532601,
+              "sector_inflow_share_5d": 0.98168228532601
+            },
+            "base": {
+              "turnover": 54.965701155122254,
+              "annualized_turnover": 20.704569044978786,
+              "filled_orders": 5114,
+              "fees_cny": 68191.48323965346,
+              "slippage_cny": 60339.853404993344,
+              "cost_cny": 128531.3366446468,
+              "mean_exposure": 0.8899224266788862,
+              "risk_halted": false,
+              "net_return": 0.23786750060248196,
+              "max_drawdown": 0.14801413471984093,
+              "peak": "2024-11-07",
+              "trough": "2025-04-08",
+              "sharpe_zero_rf": 0.5478172567408294,
+              "annualized_return": 0.08369894996178817
+            },
+            "double_slippage": {
+              "turnover": 54.478638981592205,
+              "annualized_turnover": 20.521101679164776,
+              "filled_orders": 5190,
+              "fees_cny": 66274.3332908,
+              "slippage_cny": 116162.33749999362,
+              "cost_cny": 182436.6707907936,
+              "mean_exposure": 0.8796516619527596,
+              "risk_halted": false,
+              "net_return": 0.16946201540571026,
+              "max_drawdown": 0.15458409490336666,
+              "peak": "2024-11-07",
+              "trough": "2025-04-08",
+              "sharpe_zero_rf": 0.4265503273526574,
+              "annualized_return": 0.06074042829592363
+            }
+          },
+          "S3": {
+            "score_sha256": "3fa35b200ede8dfa27adaeef658e01bbb4c16a4f98215dee153fd119849a1f1a",
+            "prediction": {
+              "rank_ic": 0.030692618078627647,
+              "top_hit": 0.5056737588652483,
+              "top_excess": 0.0028040129657994858,
+              "precision_at_k": 0.12056737588652482,
+              "ndcg_at_k": 0.23695707875666222,
+              "max_sector_share": 0.2884160756501182,
+              "sector_hhi": 0.16020488573680064,
+              "unknown_share": 0.0,
+              "weeks": 141,
+              "ic_delta": -0.008633787616243402,
+              "ic_delta_ci": [
+                -0.018834480370795218,
+                0.0006179688080996219
+              ],
+              "ic_weeks": 141,
+              "top_excess_delta": -0.00026052118537727743,
+              "top_excess_delta_ci": [
+                -0.0016354603388702015,
+                0.0009500510630858432
+              ]
+            },
+            "coverage": {
+              "joint_excess_5d": 0.98168228532601,
+              "joint_flow_5d": 0.9812009852495682,
+              "joint_strength_5d": 0.9812009852495682
+            },
+            "base": {
+              "turnover": 48.25069566683709,
+              "annualized_turnover": 18.175149937283926,
+              "filled_orders": 4962,
+              "fees_cny": 66498.03828495726,
+              "slippage_cny": 58270.814274993594,
+              "cost_cny": 124768.85255995086,
+              "mean_exposure": 0.8577495712923147,
+              "risk_halted": false,
+              "net_return": 0.40140447170028337,
+              "max_drawdown": 0.17229545926020862,
+              "peak": "2024-10-08",
+              "trough": "2025-04-08",
+              "sharpe_zero_rf": 0.7941499528984606,
+              "annualized_return": 0.13555395803239456
+            },
+            "double_slippage": {
+              "turnover": 47.752434595220315,
+              "annualized_turnover": 17.987464152459673,
+              "filled_orders": 5056,
+              "fees_cny": 64614.8096543996,
+              "slippage_cny": 112102.597039994,
+              "cost_cny": 176717.4066943936,
+              "mean_exposure": 0.845760554117256,
+              "risk_halted": false,
+              "net_return": 0.32224954051345467,
+              "max_drawdown": 0.1793080451202803,
+              "peak": "2024-10-08",
+              "trough": "2025-04-08",
+              "sharpe_zero_rf": 0.6759173725094119,
+              "annualized_return": 0.11095517596043503
+            }
+          },
+          "S4": {
+            "score_sha256": "0a1c1cf3c9e2df3c2cb590869e9a743a5f5882608f027c09600dcf1db5b60f27",
+            "prediction": {
+              "rank_ic": 0.036605507199939456,
+              "top_hit": 0.49314420803782505,
+              "top_excess": 0.0011864886894774268,
+              "precision_at_k": 0.11607565011820331,
+              "ndcg_at_k": 0.22909733873534519,
+              "max_sector_share": 0.3463356973995272,
+              "sector_hhi": 0.2072025216706068,
+              "unknown_share": 0.0,
+              "weeks": 141,
+              "ic_delta": -0.0027208984949315834,
+              "ic_delta_ci": [
+                -0.021402316347501327,
+                0.016545337455594358
+              ],
+              "ic_weeks": 141,
+              "top_excess_delta": -0.0018780454616993364,
+              "top_excess_delta_ci": [
+                -0.005071387576868986,
+                0.0008180767119932385
+              ]
+            },
+            "coverage": {
+              "sector_excess_5d": 0.98168228532601,
+              "sector_excess_20d": 0.98168228532601,
+              "sector_up_share_5d": 0.98168228532601,
+              "sector_flow_5d": 0.98168228532601,
+              "sector_flow_20d": 0.98168228532601,
+              "sector_inflow_share_5d": 0.98168228532601,
+              "joint_excess_5d": 0.98168228532601,
+              "joint_flow_5d": 0.9812009852495682,
+              "joint_strength_5d": 0.9812009852495682
+            },
+            "base": {
+              "turnover": 56.04786432531005,
+              "annualized_turnover": 21.112200014914997,
+              "filled_orders": 5087,
+              "fees_cny": 67325.30689704255,
+              "slippage_cny": 59806.18049499341,
+              "cost_cny": 127131.48739203595,
+              "mean_exposure": 0.8981571309507393,
+              "risk_halted": false,
+              "net_return": 0.3042482535702893,
+              "max_drawdown": 0.1466533829458203,
+              "peak": "2024-10-08",
+              "trough": "2025-04-07",
+              "sharpe_zero_rf": 0.6587875749931232,
+              "annualized_return": 0.10523362817803461
+            },
+            "double_slippage": {
+              "turnover": 55.593354209427645,
+              "annualized_turnover": 20.94099441072611,
+              "filled_orders": 5200,
+              "fees_cny": 65580.4078584622,
+              "slippage_cny": 115313.99977999371,
+              "cost_cny": 180894.40763845592,
+              "mean_exposure": 0.8896520116589303,
+              "risk_halted": false,
+              "net_return": 0.23417672047375926,
+              "max_drawdown": 0.15658184416667675,
+              "peak": "2024-10-08",
+              "trough": "2025-04-07",
+              "sharpe_zero_rf": 0.544388036609109,
+              "annualized_return": 0.08248071484919306
+            }
+          }
+        },
+        "signal_weeks": 142,
+        "base_increment": {
+          "S1": {
+            "annualized_mean": -0.04856297155768291,
+            "ci_low": -0.155068877399848,
+            "ci_high": 0.03526826521379571,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 669
+          },
+          "S2": {
+            "annualized_mean": -0.09951101184014872,
+            "ci_low": -0.17860619537743783,
+            "ci_high": -0.009653792868744546,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 669
+          },
+          "S3": {
+            "annualized_mean": -0.05167257961183977,
+            "ci_low": -0.13614994519405282,
+            "ci_high": 0.023120693639378354,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 669
+          },
+          "S4": {
+            "annualized_mean": -0.07959846154240788,
+            "ci_low": -0.22045745560311367,
+            "ci_high": 0.02167485006818346,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 669
+          }
+        },
+        "double_slippage_increment": {
+          "S1": {
+            "annualized_mean": -0.07475798130834901,
+            "ci_low": -0.18897576989623285,
+            "ci_high": 0.011646980745595064,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 669
+          },
+          "S2": {
+            "annualized_mean": -0.1161178712231135,
+            "ci_low": -0.19131679215814287,
+            "ci_high": -0.02816997680905632,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 669
+          },
+          "S3": {
+            "annualized_mean": -0.06879014685481492,
+            "ci_low": -0.15010830381435927,
+            "ci_high": 0.006114550043754086,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 669
+          },
+          "S4": {
+            "annualized_mean": -0.09577670813859812,
+            "ci_low": -0.2372800625481268,
+            "ci_high": 0.005475341925212815,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 669
+          }
+        }
+      }
+    }
+  },
+  "later": {
+    "start": "2026-06-12",
+    "end": "2026-09-30",
+    "index_return": -0.07709471221272368,
+    "arms": {
+      "price": {
+        "rule": "B1",
+        "baseline_verified": true,
+        "blocks": {
+          "S0": {
+            "score_sha256": "36bbd3a70be184f5f7f8497c0fa91801600fbfac87b39093b5cbb07469e4d923",
+            "prediction": {
+              "rank_ic": -0.05419721611277284,
+              "top_hit": 0.47333333333333333,
+              "top_excess": 0.00098820460926142,
+              "precision_at_k": 0.14222222222222225,
+              "ndcg_at_k": 0.266578267368223,
+              "max_sector_share": 0.24000000000000002,
+              "sector_hhi": 0.1317037037037037,
+              "unknown_share": 0.0,
+              "weeks": 15,
+              "ic_delta": 0.0,
+              "ic_delta_ci": [
+                0.0,
+                0.0
+              ],
+              "ic_weeks": 15,
+              "top_excess_delta": 0.0,
+              "top_excess_delta_ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "coverage": {},
+            "base": {
+              "turnover": 7.03036147951812,
+              "annualized_turnover": 23.31119858998114,
+              "filled_orders": 671,
+              "fees_cny": 7867.2165775343,
+              "slippage_cny": 7034.915569999173,
+              "cost_cny": 14902.132147533473,
+              "mean_exposure": 0.8301427103823031,
+              "risk_halted": false,
+              "net_return": -0.02233646624270247,
+              "max_drawdown": 0.1243196741820185,
+              "peak": "2026-06-22",
+              "trough": "2026-07-20",
+              "sharpe_zero_rf": -0.2061934530153892,
+              "annualized_return": null
+            },
+            "double_slippage": {
+              "turnover": 6.959735329533649,
+              "annualized_turnover": 23.07701714529578,
+              "filled_orders": 727,
+              "fees_cny": 7879.054598855801,
+              "slippage_cny": 13735.250419999218,
+              "cost_cny": 21614.30501885502,
+              "mean_exposure": 0.7870621519450752,
+              "risk_halted": false,
+              "net_return": -0.04527603118767831,
+              "max_drawdown": 0.126514491641736,
+              "peak": "2026-06-22",
+              "trough": "2026-07-30",
+              "sharpe_zero_rf": -0.5736342541696288,
+              "annualized_return": null
+            }
+          },
+          "S1": {
+            "score_sha256": "48cc21807309a6f99123adcce9b6e644f8f11f3993f7151cdb7bf45d1e6b8c67",
+            "prediction": {
+              "rank_ic": 0.0005429949691262555,
+              "top_hit": 0.5088888888888888,
+              "top_excess": 0.0014154458830679653,
+              "precision_at_k": 0.14222222222222222,
+              "ndcg_at_k": 0.2622601223911441,
+              "max_sector_share": 0.3377777777777779,
+              "sector_hhi": 0.22133333333333338,
+              "unknown_share": 0.0,
+              "weeks": 15,
+              "ic_delta": 0.05474021108189908,
+              "ic_delta_ci": [
+                0.014512435836344866,
+                0.11011431678723793
+              ],
+              "ic_weeks": 15,
+              "top_excess_delta": 0.00042724127380654615,
+              "top_excess_delta_ci": [
+                -0.006227848374746262,
+                0.010754553561497522
+              ]
+            },
+            "coverage": {
+              "sector_excess_5d": 0.9771050623251081,
+              "sector_excess_20d": 0.9771050623251081,
+              "sector_up_share_5d": 0.9771050623251081
+            },
+            "base": {
+              "turnover": 8.86222692821232,
+              "annualized_turnover": 29.385278761967164,
+              "filled_orders": 719,
+              "fees_cny": 9382.693567449252,
+              "slippage_cny": 8745.731949998988,
+              "cost_cny": 18128.42551744824,
+              "mean_exposure": 0.8712512550401086,
+              "risk_halted": false,
+              "net_return": -0.02972913134087296,
+              "max_drawdown": 0.10413101638801758,
+              "peak": "2026-06-22",
+              "trough": "2026-08-03",
+              "sharpe_zero_rf": -0.3855620826698223,
+              "annualized_return": null
+            },
+            "double_slippage": {
+              "turnover": 8.709881483052765,
+              "annualized_turnover": 28.88013333854338,
+              "filled_orders": 676,
+              "fees_cny": 9029.0872171859,
+              "slippage_cny": 17116.978659999015,
+              "cost_cny": 26146.065877184912,
+              "mean_exposure": 0.8518782359346349,
+              "risk_halted": false,
+              "net_return": -0.03530289114427798,
+              "max_drawdown": 0.10698927654199275,
+              "peak": "2026-06-22",
+              "trough": "2026-08-03",
+              "sharpe_zero_rf": -0.48061615130011803,
+              "annualized_return": null
+            }
+          }
+        },
+        "signal_weeks": 16,
+        "base_increment": {
+          "S1": {
+            "annualized_mean": -0.03114207551620633,
+            "ci_low": -0.2801384964243603,
+            "ci_high": 0.42371762717319983,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 76
+          }
+        },
+        "double_slippage_increment": {
+          "S1": {
+            "annualized_mean": 0.030270735688610023,
+            "ci_low": -0.09809470424569312,
+            "ci_high": 0.44311363056635766,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 76
+          }
+        }
+      }
+    }
+  },
+  "earlier": {
+    "start": "2021-09-03",
+    "end": "2022-12-30",
+    "index_return": -0.1813840175694822,
+    "arms": {
+      "price": {
+        "rule": "B1",
+        "baseline_verified": true,
+        "blocks": {
+          "S0": {
+            "score_sha256": "be952c48b31bc1232326428be7ac64460a1a42d61f00273433b8097e586e8d50",
+            "prediction": {
+              "rank_ic": -0.011381616556871721,
+              "top_hit": 0.44040404040404035,
+              "top_excess": -0.0032643917053091047,
+              "precision_at_k": 0.1025252525252525,
+              "ndcg_at_k": 0.20640119954255123,
+              "max_sector_share": 0.2212121212121212,
+              "sector_hhi": 0.11393939393939394,
+              "unknown_share": 0.004545454545454546,
+              "weeks": 66,
+              "ic_delta": 0.0,
+              "ic_delta_ci": [
+                0.0,
+                0.0
+              ],
+              "ic_weeks": 66,
+              "top_excess_delta": 0.0,
+              "top_excess_delta_ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "coverage": {},
+            "base": {
+              "turnover": 15.129878085298936,
+              "annualized_turnover": 11.914778992172911,
+              "filled_orders": 2579,
+              "fees_cny": 26823.51036973085,
+              "slippage_cny": 13112.582739998546,
+              "cost_cny": 39936.093109729394,
+              "mean_exposure": 0.3157682882429433,
+              "risk_halted": false,
+              "net_return": -0.18004057044750288,
+              "max_drawdown": 0.2316104160636847,
+              "peak": "2021-09-23",
+              "trough": "2022-10-31",
+              "sharpe_zero_rf": -1.562594055608422,
+              "annualized_return": -0.1447137559238606
+            },
+            "double_slippage": {
+              "turnover": 15.093053572553838,
+              "annualized_turnover": 11.885779688386148,
+              "filled_orders": 2552,
+              "fees_cny": 26615.0906676506,
+              "slippage_cny": 26116.064589998576,
+              "cost_cny": 52731.155257649174,
+              "mean_exposure": 0.31527790935131844,
+              "risk_halted": false,
+              "net_return": -0.18594852259542505,
+              "max_drawdown": 0.23404867096812032,
+              "peak": "2021-09-23",
+              "trough": "2022-10-31",
+              "sharpe_zero_rf": -1.6445779178535131,
+              "annualized_return": -0.149570441324407
+            }
+          },
+          "S1": {
+            "score_sha256": "8d078d6b1dc6848d6e143777a7fe9b2419a9237be43b538e420efa330d8765fc",
+            "prediction": {
+              "rank_ic": 0.002256983914740642,
+              "top_hit": 0.47525252525252526,
+              "top_excess": -6.29163741196392e-05,
+              "precision_at_k": 0.12474747474747473,
+              "ndcg_at_k": 0.22287527383890643,
+              "max_sector_share": 0.31616161616161614,
+              "sector_hhi": 0.19410774410774412,
+              "unknown_share": 0.00101010101010101,
+              "weeks": 66,
+              "ic_delta": 0.013638600471612364,
+              "ic_delta_ci": [
+                -0.006401862690235188,
+                0.03891174269608239
+              ],
+              "ic_weeks": 66,
+              "top_excess_delta": 0.003201475331189467,
+              "top_excess_delta_ci": [
+                2.329947612830332e-06,
+                0.006914457571113771
+              ]
+            },
+            "coverage": {
+              "sector_excess_5d": 0.9857350800582242,
+              "sector_excess_20d": 0.9857350800582242,
+              "sector_up_share_5d": 0.9857350800582242
+            },
+            "base": {
+              "turnover": 16.59948862198066,
+              "annualized_turnover": 13.07209728980977,
+              "filled_orders": 2857,
+              "fees_cny": 29748.228588598802,
+              "slippage_cny": 14440.010619998407,
+              "cost_cny": 44188.23920859721,
+              "mean_exposure": 0.313966707841035,
+              "risk_halted": false,
+              "net_return": -0.1680220160190531,
+              "max_drawdown": 0.2202798843108481,
+              "peak": "2021-09-23",
+              "trough": "2022-10-31",
+              "sharpe_zero_rf": -1.458940538273974,
+              "annualized_return": -0.13485665914426148
+            },
+            "double_slippage": {
+              "turnover": 16.61563503871749,
+              "annualized_turnover": 13.084812592990023,
+              "filled_orders": 2814,
+              "fees_cny": 29594.4810266012,
+              "slippage_cny": 28850.294879998448,
+              "cost_cny": 58444.77590659965,
+              "mean_exposure": 0.31515977430221687,
+              "risk_halted": false,
+              "net_return": -0.17060748614496024,
+              "max_drawdown": 0.22086861682846193,
+              "peak": "2021-09-23",
+              "trough": "2022-10-31",
+              "sharpe_zero_rf": -1.4931553054584512,
+              "annualized_return": -0.13697458072541824
+            }
+          }
+        },
+        "signal_weeks": 67,
+        "base_increment": {
+          "S1": {
+            "annualized_mean": 0.011370435947379968,
+            "ci_low": -0.035803729662144484,
+            "ci_high": 0.07678041093390404,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 320
+          }
+        },
+        "double_slippage_increment": {
+          "S1": {
+            "annualized_mean": 0.01468632761004969,
+            "ci_low": -0.036731197498821186,
+            "ci_high": 0.08379941015820792,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 320
+          }
+        }
+      },
+      "price_flow": {
+        "rule": "B2",
+        "baseline_verified": true,
+        "blocks": {
+          "S0": {
+            "score_sha256": "d01ee10c66b0014b21204ee4fe03ba11db5c6f31ca4f8884158e0b66bd0827b0",
+            "prediction": {
+              "rank_ic": -0.016146262949832936,
+              "top_hit": 0.45,
+              "top_excess": -0.002171193446311215,
+              "precision_at_k": 0.10505050505050503,
+              "ndcg_at_k": 0.2026482967796877,
+              "max_sector_share": 0.22727272727272727,
+              "sector_hhi": 0.12070707070707072,
+              "unknown_share": 0.008585858585858586,
+              "weeks": 66,
+              "ic_delta": 0.0,
+              "ic_delta_ci": [
+                0.0,
+                0.0
+              ],
+              "ic_weeks": 66,
+              "top_excess_delta": 0.0,
+              "top_excess_delta_ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "coverage": {},
+            "base": {
+              "turnover": 16.29843076051469,
+              "annualized_turnover": 12.835014223905318,
+              "filled_orders": 2452,
+              "fees_cny": 27532.688966871305,
+              "slippage_cny": 14147.000959998459,
+              "cost_cny": 41679.68992686976,
+              "mean_exposure": 0.3593375973952705,
+              "risk_halted": false,
+              "net_return": -0.17754312799351457,
+              "max_drawdown": 0.2256897429425354,
+              "peak": "2021-09-09",
+              "trough": "2022-10-31",
+              "sharpe_zero_rf": -1.4989768261764136,
+              "annualized_return": -0.14266294897788356
+            },
+            "double_slippage": {
+              "turnover": 17.752898897539364,
+              "annualized_turnover": 13.98040788181225,
+              "filled_orders": 2561,
+              "fees_cny": 29743.725070760003,
+              "slippage_cny": 30941.335099998334,
+              "cost_cny": 60685.06017075834,
+              "mean_exposure": 0.3837612772866332,
+              "risk_halted": false,
+              "net_return": -0.18121617016070612,
+              "max_drawdown": 0.227158855537265,
+              "peak": "2021-09-09",
+              "trough": "2022-10-31",
+              "sharpe_zero_rf": -1.4906656956353943,
+              "annualized_return": -0.14567957404024956
+            }
+          },
+          "S1": {
+            "score_sha256": "14c3363058d279991850524fdd8f1e1a746aa511452597b50a4ffd84d2523d52",
+            "prediction": {
+              "rank_ic": -0.004513942390766595,
+              "top_hit": 0.4808080808080808,
+              "top_excess": 0.001247201817052164,
+              "precision_at_k": 0.12828282828282828,
+              "ndcg_at_k": 0.22183425333244677,
+              "max_sector_share": 0.3055555555555555,
+              "sector_hhi": 0.1806060606060606,
+              "unknown_share": 0.005555555555555556,
+              "weeks": 66,
+              "ic_delta": 0.011632320559066349,
+              "ic_delta_ci": [
+                -0.006778646158356032,
+                0.03281778097982723
+              ],
+              "ic_weeks": 66,
+              "top_excess_delta": 0.003418395263363379,
+              "top_excess_delta_ci": [
+                0.0006151065449324695,
+                0.006470484189336227
+              ]
+            },
+            "coverage": {
+              "sector_excess_5d": 0.9857350800582242,
+              "sector_excess_20d": 0.9857350800582242,
+              "sector_up_share_5d": 0.9857350800582242
+            },
+            "base": {
+              "turnover": 18.797276368795245,
+              "annualized_turnover": 14.802855140426255,
+              "filled_orders": 2836,
+              "fees_cny": 32155.937922939855,
+              "slippage_cny": 16711.178814998173,
+              "cost_cny": 48867.11673793803,
+              "mean_exposure": 0.3965480457359137,
+              "risk_halted": false,
+              "net_return": -0.15557275968608086,
+              "max_drawdown": 0.21742029770916338,
+              "peak": "2021-09-23",
+              "trough": "2022-10-31",
+              "sharpe_zero_rf": -1.1988736460290879,
+              "annualized_return": -0.12467816958196631
+            },
+            "double_slippage": {
+              "turnover": 17.45015620853608,
+              "annualized_turnover": 13.741998014222162,
+              "filled_orders": 2786,
+              "fees_cny": 30529.991337933803,
+              "slippage_cny": 30812.357219998303,
+              "cost_cny": 61342.348557932106,
+              "mean_exposure": 0.36512206587432405,
+              "risk_halted": false,
+              "net_return": -0.1641513576041228,
+              "max_drawdown": 0.2247554956785136,
+              "peak": "2021-09-23",
+              "trough": "2022-10-31",
+              "sharpe_zero_rf": -1.3132366773596604,
+              "annualized_return": -0.13168857055914973
+            }
+          },
+          "S2": {
+            "score_sha256": "7ed40affae308468cdf379b7a9ddddc9ba7702584628f7e4a76d0bb51c993fb6",
+            "prediction": {
+              "rank_ic": -0.01903428960620173,
+              "top_hit": 0.4479797979797979,
+              "top_excess": -0.000627470976449586,
+              "precision_at_k": 0.12575757575757573,
+              "ndcg_at_k": 0.21582019207950806,
+              "max_sector_share": 0.27222222222222225,
+              "sector_hhi": 0.15377104377104375,
+              "unknown_share": 0.004545454545454545,
+              "weeks": 66,
+              "ic_delta": -0.002888026656368793,
+              "ic_delta_ci": [
+                -0.028243162657608567,
+                0.024589854396427177
+              ],
+              "ic_weeks": 66,
+              "top_excess_delta": 0.001543722469861628,
+              "top_excess_delta_ci": [
+                -0.0013672110160168748,
+                0.004291771406597951
+              ]
+            },
+            "coverage": {
+              "sector_flow_5d": 0.9857350800582242,
+              "sector_flow_20d": 0.9857350800582242,
+              "sector_inflow_share_5d": 0.9857350800582242
+            },
+            "base": {
+              "turnover": 16.188770300253147,
+              "annualized_turnover": 12.748656611449352,
+              "filled_orders": 2564,
+              "fees_cny": 28088.78123711375,
+              "slippage_cny": 14361.739599998382,
+              "cost_cny": 42450.52083711213,
+              "mean_exposure": 0.3676481638389298,
+              "risk_halted": false,
+              "net_return": -0.1500588596532988,
+              "max_drawdown": 0.2170842428354972,
+              "peak": "2021-09-23",
+              "trough": "2022-10-31",
+              "sharpe_zero_rf": -1.1564128869237045,
+              "annualized_return": -0.12018022234681991
+            },
+            "double_slippage": {
+              "turnover": 14.618836788416484,
+              "annualized_turnover": 11.51233397087798,
+              "filled_orders": 2551,
+              "fees_cny": 26473.1973432234,
+              "slippage_cny": 25716.549609998605,
+              "cost_cny": 52189.746953222006,
+              "mean_exposure": 0.3229382408915105,
+              "risk_halted": false,
+              "net_return": -0.1565493571443871,
+              "max_drawdown": 0.22055971789682205,
+              "peak": "2021-09-23",
+              "trough": "2022-10-31",
+              "sharpe_zero_rf": -1.2901173925330616,
+              "annualized_return": -0.12547547564224515
+            }
+          },
+          "S3": {
+            "score_sha256": "6cc4dd7a7f48a43b190f5390cab0a200c4922f3c91cc203ca57c0ea22761aa06",
+            "prediction": {
+              "rank_ic": -0.011937042172501642,
+              "top_hit": 0.4585858585858586,
+              "top_excess": -0.002103705014635486,
+              "precision_at_k": 0.11010101010101009,
+              "ndcg_at_k": 0.20848527842094158,
+              "max_sector_share": 0.2292929292929293,
+              "sector_hhi": 0.12498316498316497,
+              "unknown_share": 0.006060606060606061,
+              "weeks": 66,
+              "ic_delta": 0.004209220777331297,
+              "ic_delta_ci": [
+                -0.006115157024593451,
+                0.016713006172468542
+              ],
+              "ic_weeks": 66,
+              "top_excess_delta": 6.748843167572898e-05,
+              "top_excess_delta_ci": [
+                -0.0017214129426333458,
+                0.00133611380479343
+              ]
+            },
+            "coverage": {
+              "joint_excess_5d": 0.9857350800582242,
+              "joint_flow_5d": 0.9848617176128093,
+              "joint_strength_5d": 0.9848617176128093
+            },
+            "base": {
+              "turnover": 17.66963396287057,
+              "annualized_turnover": 13.914836745760573,
+              "filled_orders": 2591,
+              "fees_cny": 30292.97302486095,
+              "slippage_cny": 15794.81710499827,
+              "cost_cny": 46087.79012985922,
+              "mean_exposure": 0.3831797721873569,
+              "risk_halted": false,
+              "net_return": -0.15382854048305672,
+              "max_drawdown": 0.22351037575643384,
+              "peak": "2021-09-23",
+              "trough": "2022-10-31",
+              "sharpe_zero_rf": -1.191178575670547,
+              "annualized_return": -0.12325465504285382
+            },
+            "double_slippage": {
+              "turnover": 16.919796112928847,
+              "annualized_turnover": 13.324339438931466,
+              "filled_orders": 2445,
+              "fees_cny": 28790.276368839302,
+              "slippage_cny": 30136.88946999838,
+              "cost_cny": 58927.16583883768,
+              "mean_exposure": 0.3720555859946238,
+              "risk_halted": false,
+              "net_return": -0.15616808419168782,
+              "max_drawdown": 0.22417536135126004,
+              "peak": "2021-09-23",
+              "trough": "2022-10-31",
+              "sharpe_zero_rf": -1.229317617013274,
+              "annualized_return": -0.12516417642828948
+            }
+          },
+          "S4": {
+            "score_sha256": "0b9442a7fd2bef0d0a0f7415bca526e7b7a148b32d1ea85fa1a873e9c3401014",
+            "prediction": {
+              "rank_ic": -0.011904335189229445,
+              "top_hit": 0.45353535353535346,
+              "top_excess": -0.0014046226513248243,
+              "precision_at_k": 0.11767676767676766,
+              "ndcg_at_k": 0.21095113817915606,
+              "max_sector_share": 0.30101010101010095,
+              "sector_hhi": 0.18198653198653197,
+              "unknown_share": 0.0035353535353535356,
+              "weeks": 66,
+              "ic_delta": 0.004241927760603495,
+              "ic_delta_ci": [
+                -0.020275331001878387,
+                0.03072362935751304
+              ],
+              "ic_weeks": 66,
+              "top_excess_delta": 0.0007665707949863904,
+              "top_excess_delta_ci": [
+                -0.002622461968504615,
+                0.004197936882639478
+              ]
+            },
+            "coverage": {
+              "sector_excess_5d": 0.9857350800582242,
+              "sector_excess_20d": 0.9857350800582242,
+              "sector_up_share_5d": 0.9857350800582242,
+              "sector_flow_5d": 0.9857350800582242,
+              "sector_flow_20d": 0.9857350800582242,
+              "sector_inflow_share_5d": 0.9857350800582242,
+              "joint_excess_5d": 0.9857350800582242,
+              "joint_flow_5d": 0.9848617176128093,
+              "joint_strength_5d": 0.9848617176128093
+            },
+            "base": {
+              "turnover": 15.011106035138058,
+              "annualized_turnover": 11.82124600267122,
+              "filled_orders": 2570,
+              "fees_cny": 26884.537578376752,
+              "slippage_cny": 13098.991324998595,
+              "cost_cny": 39983.52890337535,
+              "mean_exposure": 0.3245841754851698,
+              "risk_halted": false,
+              "net_return": -0.1677224023082824,
+              "max_drawdown": 0.22535082448391064,
+              "peak": "2021-09-23",
+              "trough": "2022-10-31",
+              "sharpe_zero_rf": -1.390395251297355,
+              "annualized_return": -0.13461131716425712
+            },
+            "double_slippage": {
+              "turnover": 14.484069680698099,
+              "annualized_turnover": 11.406204873549752,
+              "filled_orders": 2493,
+              "fees_cny": 25981.2188268324,
+              "slippage_cny": 25221.129759998606,
+              "cost_cny": 51202.34858683101,
+              "mean_exposure": 0.31984562723625537,
+              "risk_halted": false,
+              "net_return": -0.16962328749806166,
+              "max_drawdown": 0.22524220910265425,
+              "peak": "2021-09-23",
+              "trough": "2022-10-31",
+              "sharpe_zero_rf": -1.422182511147163,
+              "annualized_return": -0.13616819641592803
+            }
+          }
+        },
+        "signal_weeks": 67,
+        "base_increment": {
+          "S1": {
+            "annualized_mean": 0.021463949432379413,
+            "ci_low": -0.05394987053515473,
+            "ci_high": 0.09517493436771138,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 320
+          },
+          "S2": {
+            "annualized_mean": 0.026542403453801974,
+            "ci_low": -0.041221239579893515,
+            "ci_high": 0.07940672541650867,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 320
+          },
+          "S3": {
+            "annualized_mean": 0.02302050989147185,
+            "ci_low": -0.038689376058793204,
+            "ci_high": 0.07010648031730604,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 320
+          },
+          "S4": {
+            "annualized_mean": 0.00944823539101269,
+            "ci_low": -0.04221765366035841,
+            "ci_high": 0.0642532563509583,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 320
+          }
+        },
+        "double_slippage_increment": {
+          "S1": {
+            "annualized_mean": 0.01637347578913821,
+            "ci_low": -0.0633377395623153,
+            "ci_high": 0.08397312350304818,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 320
+          },
+          "S2": {
+            "annualized_mean": 0.023160374248816062,
+            "ci_low": -0.03870327230284603,
+            "ci_high": 0.06968531198232485,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 320
+          },
+          "S3": {
+            "annualized_mean": 0.023943983746165944,
+            "ci_low": -0.02258560374057464,
+            "ci_high": 0.047503187804771786,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 320
+          },
+          "S4": {
+            "annualized_mean": 0.010806631218992675,
+            "ci_low": -0.05504080872967223,
+            "ci_high": 0.0754187777493851,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 320
+          }
+        }
+      }
+    }
+  },
+  "holdout": {
+    "start": "2019-09-06",
+    "end": "2020-12-31",
+    "index_return": 0.3483590281252731,
+    "arms": {
+      "price": {
+        "rule": "B1",
+        "baseline_verified": false,
+        "blocks": {
+          "S0": {
+            "score_sha256": "18515955bba43ead325936660f1db2c8e7e69aae0b2eefe7cffdec1034961c19",
+            "prediction": {
+              "rank_ic": 0.006692112128812405,
+              "top_hit": 0.44278606965174133,
+              "top_excess": 0.0016132254312104498,
+              "precision_at_k": 0.15671641791044777,
+              "ndcg_at_k": 0.2495948180100637,
+              "max_sector_share": 0.2119402985074627,
+              "sector_hhi": 0.11250414593698176,
+              "unknown_share": 0.01890547263681592,
+              "weeks": 67,
+              "ic_delta": 0.0,
+              "ic_delta_ci": [
+                0.0,
+                0.0
+              ],
+              "ic_weeks": 67,
+              "top_excess_delta": 0.0,
+              "top_excess_delta_ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "coverage": {},
+            "base": {
+              "turnover": 29.351714428583673,
+              "annualized_turnover": 23.186934282141333,
+              "filled_orders": 3003,
+              "fees_cny": 47549.242985632955,
+              "slippage_cny": 28594.894914996858,
+              "cost_cny": 76144.13790062981,
+              "mean_exposure": 0.72019721627103,
+              "risk_halted": false,
+              "net_return": 0.007879314625318878,
+              "max_drawdown": 0.18426455843310607,
+              "peak": "2020-02-25",
+              "trough": "2020-03-23",
+              "sharpe_zero_rf": 0.13690053553376078,
+              "annualized_return": 0.006219277452085725
+            },
+            "double_slippage": {
+              "turnover": 29.268459756261766,
+              "annualized_turnover": 23.121165700871362,
+              "filled_orders": 3157,
+              "fees_cny": 46596.5809125566,
+              "slippage_cny": 55005.75241999693,
+              "cost_cny": 101602.33333255354,
+              "mean_exposure": 0.6995555179778998,
+              "risk_halted": false,
+              "net_return": -0.05929678012167494,
+              "max_drawdown": 0.1849307143420883,
+              "peak": "2020-02-25",
+              "trough": "2020-03-23",
+              "sharpe_zero_rf": -0.125061818495825,
+              "annualized_return": -0.0471415046573298
+            }
+          },
+          "S1": {
+            "score_sha256": "7243de6919a2a8c072ebd7cec3494fbdc209247f3524d0b1b39f9a5356d343b8",
+            "prediction": {
+              "rank_ic": 0.00928934196991382,
+              "top_hit": 0.445771144278607,
+              "top_excess": 0.002444504439013605,
+              "precision_at_k": 0.14676616915422885,
+              "ndcg_at_k": 0.23796446790030246,
+              "max_sector_share": 0.2995024875621891,
+              "sector_hhi": 0.18079601990049754,
+              "unknown_share": 0.009950248756218905,
+              "weeks": 67,
+              "ic_delta": 0.0025972298411014094,
+              "ic_delta_ci": [
+                -0.014658009283210453,
+                0.019607023998201113
+              ],
+              "ic_weeks": 67,
+              "top_excess_delta": 0.0008312790078031556,
+              "top_excess_delta_ci": [
+                -0.0017817142904930226,
+                0.002938226571399215
+              ]
+            },
+            "coverage": {
+              "sector_excess_5d": 0.9694361863036561,
+              "sector_excess_20d": 0.9694361863036561,
+              "sector_up_share_5d": 0.9694361863036561
+            },
+            "base": {
+              "turnover": 31.636468441864608,
+              "annualized_turnover": 24.991818330250414,
+              "filled_orders": 3035,
+              "fees_cny": 51711.911875524005,
+              "slippage_cny": 31639.78754999643,
+              "cost_cny": 83351.69942552043,
+              "mean_exposure": 0.7808053037985093,
+              "risk_halted": false,
+              "net_return": 0.0770433509435593,
+              "max_drawdown": 0.16246231723886517,
+              "peak": "2020-01-22",
+              "trough": "2020-03-23",
+              "sharpe_zero_rf": 0.38027737332120704,
+              "annualized_return": 0.06038409474753248
+            },
+            "double_slippage": {
+              "turnover": 31.211981200594504,
+              "annualized_turnover": 24.656486716457103,
+              "filled_orders": 3014,
+              "fees_cny": 50421.2928095865,
+              "slippage_cny": 61631.0657999965,
+              "cost_cny": 112052.358609583,
+              "mean_exposure": 0.7699218142840765,
+              "risk_halted": false,
+              "net_return": 0.03992647293144436,
+              "max_drawdown": 0.16637113920111313,
+              "peak": "2020-01-22",
+              "trough": "2020-03-23",
+              "sharpe_zero_rf": 0.25230649958647877,
+              "annualized_return": 0.03141049889720349
+            }
+          }
+        },
+        "signal_weeks": 68,
+        "base_increment": {
+          "S1": {
+            "annualized_mean": 0.0529154450923806,
+            "ci_low": -0.09480563046432038,
+            "ci_high": 0.15352739477269803,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 319
+          }
+        },
+        "double_slippage_increment": {
+          "S1": {
+            "annualized_mean": 0.08021058556935141,
+            "ci_low": -0.05606235814944098,
+            "ci_high": 0.18144359816575564,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 319
+          }
+        }
+      },
+      "price_flow": {
+        "rule": "B2",
+        "baseline_verified": false,
+        "blocks": {
+          "S0": {
+            "score_sha256": "c2909d25661d2ca38bd3ff4e1e1efe888a934960921506033ca5e91499130f4d",
+            "prediction": {
+              "rank_ic": 0.008267838421291598,
+              "top_hit": 0.46467661691542295,
+              "top_excess": 0.0025085035068899055,
+              "precision_at_k": 0.15771144278606963,
+              "ndcg_at_k": 0.25914117432168876,
+              "max_sector_share": 0.1945273631840796,
+              "sector_hhi": 0.10809286898839138,
+              "unknown_share": 0.005472636815920398,
+              "weeks": 67,
+              "ic_delta": 0.0,
+              "ic_delta_ci": [
+                0.0,
+                0.0
+              ],
+              "ic_weeks": 67,
+              "top_excess_delta": 0.0,
+              "top_excess_delta_ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "coverage": {},
+            "base": {
+              "turnover": 27.830305834217967,
+              "annualized_turnover": 21.98506918565181,
+              "filled_orders": 2768,
+              "fees_cny": 47366.80812260681,
+              "slippage_cny": 28595.193284996825,
+              "cost_cny": 75962.00140760363,
+              "mean_exposure": 0.8112277180998821,
+              "risk_halted": false,
+              "net_return": 0.1156004901734431,
+              "max_drawdown": 0.17226128332091706,
+              "peak": "2020-02-25",
+              "trough": "2020-03-23",
+              "sharpe_zero_rf": 0.504916803723806,
+              "annualized_return": 0.09026075839753767
+            },
+            "double_slippage": {
+              "turnover": 26.313030976864926,
+              "annualized_turnover": 20.786469611818063,
+              "filled_orders": 2923,
+              "fees_cny": 43859.3491650681,
+              "slippage_cny": 51751.570969997076,
+              "cost_cny": 95610.92013506519,
+              "mean_exposure": 0.7358898330387563,
+              "risk_halted": false,
+              "net_return": 0.0035572549019662336,
+              "max_drawdown": 0.17432471138220507,
+              "peak": "2020-02-25",
+              "trough": "2020-03-23",
+              "sharpe_zero_rf": 0.11895392172639174,
+              "annualized_return": 0.0028090715936026633
+            }
+          },
+          "S1": {
+            "score_sha256": "854886b58b447e14697f1787c9acb45572d9268c339b2157d346ffc6dcd22b96",
+            "prediction": {
+              "rank_ic": 0.010375683127471861,
+              "top_hit": 0.45522388059701496,
+              "top_excess": 0.0026740004615558215,
+              "precision_at_k": 0.15174129353233834,
+              "ndcg_at_k": 0.24888662300195027,
+              "max_sector_share": 0.2771144278606965,
+              "sector_hhi": 0.1603648424543947,
+              "unknown_share": 0.004477611940298508,
+              "weeks": 67,
+              "ic_delta": 0.0021078447061802655,
+              "ic_delta_ci": [
+                -0.016311225316506334,
+                0.017695457827223256
+              ],
+              "ic_weeks": 67,
+              "top_excess_delta": 0.00016549695466591585,
+              "top_excess_delta_ci": [
+                -0.0025252329911763147,
+                0.002296323278544209
+              ]
+            },
+            "coverage": {
+              "sector_excess_5d": 0.9694361863036561,
+              "sector_excess_20d": 0.9694361863036561,
+              "sector_up_share_5d": 0.9694361863036561
+            },
+            "base": {
+              "turnover": 29.754886550291165,
+              "annualized_turnover": 23.50542761966575,
+              "filled_orders": 2739,
+              "fees_cny": 49735.3595004368,
+              "slippage_cny": 30557.894909996616,
+              "cost_cny": 80293.25441043342,
+              "mean_exposure": 0.8343126315179443,
+              "risk_halted": false,
+              "net_return": 0.14562670226911534,
+              "max_drawdown": 0.15552197394143386,
+              "peak": "2020-01-22",
+              "trough": "2020-03-23",
+              "sharpe_zero_rf": 0.5929638162754837,
+              "annualized_return": 0.11337693455807352
+            },
+            "double_slippage": {
+              "turnover": 29.604085012914034,
+              "annualized_turnover": 23.386299132458735,
+              "filled_orders": 2707,
+              "fees_cny": 49700.487412394905,
+              "slippage_cny": 61131.22512999657,
+              "cost_cny": 110831.71254239147,
+              "mean_exposure": 0.8478437128419003,
+              "risk_halted": false,
+              "net_return": 0.14471761363886615,
+              "max_drawdown": 0.14951463127102815,
+              "peak": "2020-01-22",
+              "trough": "2020-03-23",
+              "sharpe_zero_rf": 0.5816990425814017,
+              "annualized_return": 0.11267894105956788
+            }
+          },
+          "S2": {
+            "score_sha256": "220baf62a1da90d941ed8d3d555b3c8dc347a3d17ceb86b6a8ddd652e7f908a6",
+            "prediction": {
+              "rank_ic": 0.0043801581416291376,
+              "top_hit": 0.46666666666666673,
+              "top_excess": 0.002599263701267178,
+              "precision_at_k": 0.164179104477612,
+              "ndcg_at_k": 0.25908699558484183,
+              "max_sector_share": 0.2696517412935323,
+              "sector_hhi": 0.1499502487562189,
+              "unknown_share": 0.0024875621890547268,
+              "weeks": 67,
+              "ic_delta": -0.0038876802796624617,
+              "ic_delta_ci": [
+                -0.019985004508300222,
+                0.012451931553788402
+              ],
+              "ic_weeks": 67,
+              "top_excess_delta": 9.07601943772733e-05,
+              "top_excess_delta_ci": [
+                -0.0027254607520158106,
+                0.0028353359490671374
+              ]
+            },
+            "coverage": {
+              "sector_flow_5d": 0.9694361863036561,
+              "sector_flow_20d": 0.9694361863036561,
+              "sector_inflow_share_5d": 0.9694361863036561
+            },
+            "base": {
+              "turnover": 31.435784779934608,
+              "annualized_turnover": 24.833284528349594,
+              "filled_orders": 2823,
+              "fees_cny": 53435.889475694355,
+              "slippage_cny": 33024.54584499631,
+              "cost_cny": 86460.43532069067,
+              "mean_exposure": 0.8332467769664007,
+              "risk_halted": false,
+              "net_return": 0.17030536559525045,
+              "max_drawdown": 0.1548478588770109,
+              "peak": "2020-02-25",
+              "trough": "2020-03-23",
+              "sharpe_zero_rf": 0.6697950257809121,
+              "annualized_return": 0.1322810108281549
+            },
+            "double_slippage": {
+              "turnover": 31.05925207218044,
+              "annualized_turnover": 24.53583549275696,
+              "filled_orders": 2771,
+              "fees_cny": 52524.725315772004,
+              "slippage_cny": 64886.83489999638,
+              "cost_cny": 117411.56021576838,
+              "mean_exposure": 0.8297105962280394,
+              "risk_halted": false,
+              "net_return": 0.15362052473231924,
+              "max_drawdown": 0.15613029997765204,
+              "peak": "2020-02-25",
+              "trough": "2020-03-23",
+              "sharpe_zero_rf": 0.6214619028905791,
+              "annualized_return": 0.11950955361969173
+            }
+          },
+          "S3": {
+            "score_sha256": "96f1d6c89869ada712e53a9a2dac50975b94b7c8877a78486ac011ae9f155463",
+            "prediction": {
+              "rank_ic": 0.01631137660066532,
+              "top_hit": 0.4681592039800995,
+              "top_excess": 0.0024560839622207744,
+              "precision_at_k": 0.1552238805970149,
+              "ndcg_at_k": 0.2519505203932877,
+              "max_sector_share": 0.22437810945273629,
+              "sector_hhi": 0.12341625207296848,
+              "unknown_share": 0.0049751243781094535,
+              "weeks": 67,
+              "ic_delta": 0.008043538179373718,
+              "ic_delta_ci": [
+                -0.0021463588364275575,
+                0.01709951027119914
+              ],
+              "ic_weeks": 67,
+              "top_excess_delta": -5.2419544669131046e-05,
+              "top_excess_delta_ci": [
+                -0.0019533078836432047,
+                0.0017396310414034431
+              ]
+            },
+            "coverage": {
+              "joint_excess_5d": 0.9694361863036561,
+              "joint_flow_5d": 0.9681844260157513,
+              "joint_strength_5d": 0.9681844260157513
+            },
+            "base": {
+              "turnover": 26.167107509343744,
+              "annualized_turnover": 20.671194646879695,
+              "filled_orders": 2706,
+              "fees_cny": 42078.020816903656,
+              "slippage_cny": 25204.21500499716,
+              "cost_cny": 67282.23582190082,
+              "mean_exposure": 0.7179182055776636,
+              "risk_halted": false,
+              "net_return": 0.010670598451945512,
+              "max_drawdown": 0.18473354011443577,
+              "peak": "2020-01-20",
+              "trough": "2020-03-23",
+              "sharpe_zero_rf": 0.14211901021301981,
+              "annualized_return": 0.008420032831005342
+            },
+            "double_slippage": {
+              "turnover": 23.637307847829458,
+              "annualized_turnover": 18.672732218348035,
+              "filled_orders": 2601,
+              "fees_cny": 37871.9981448959,
+              "slippage_cny": 44351.01882999751,
+              "cost_cny": 82223.01697489341,
+              "mean_exposure": 0.6494602187588019,
+              "risk_halted": false,
+              "net_return": -0.06834292826744914,
+              "max_drawdown": 0.18273012281966927,
+              "peak": "2020-01-20",
+              "trough": "2020-03-23",
+              "sharpe_zero_rf": -0.20929744636326642,
+              "annualized_return": -0.05438735569017994
+            }
+          },
+          "S4": {
+            "score_sha256": "3e71e1e230e948b0b967c9f012ce2c689da66a89dc4f999929ee0c1f1d8b5397",
+            "prediction": {
+              "rank_ic": 0.0067748521514434884,
+              "top_hit": 0.4582089552238806,
+              "top_excess": 0.0032814408198441423,
+              "precision_at_k": 0.15323383084577114,
+              "ndcg_at_k": 0.2484527509213644,
+              "max_sector_share": 0.28756218905472636,
+              "sector_hhi": 0.16839137645107796,
+              "unknown_share": 0.0029850746268656717,
+              "weeks": 67,
+              "ic_delta": -0.0014929862698481093,
+              "ic_delta_ci": [
+                -0.024296276248655418,
+                0.019337859706432897
+              ],
+              "ic_weeks": 67,
+              "top_excess_delta": 0.0007729373129542368,
+              "top_excess_delta_ci": [
+                -0.001974483902912088,
+                0.003626532876915265
+              ]
+            },
+            "coverage": {
+              "sector_excess_5d": 0.9694361863036561,
+              "sector_excess_20d": 0.9694361863036561,
+              "sector_up_share_5d": 0.9694361863036561,
+              "sector_flow_5d": 0.9694361863036561,
+              "sector_flow_20d": 0.9694361863036561,
+              "sector_inflow_share_5d": 0.9694361863036561,
+              "joint_excess_5d": 0.9694361863036561,
+              "joint_flow_5d": 0.9681844260157513,
+              "joint_strength_5d": 0.9681844260157513
+            },
+            "base": {
+              "turnover": 31.881886603154644,
+              "annualized_turnover": 25.185690984310252,
+              "filled_orders": 2827,
+              "fees_cny": 52976.680222675255,
+              "slippage_cny": 32632.837049996397,
+              "cost_cny": 85609.51727267166,
+              "mean_exposure": 0.8324494438590444,
+              "risk_halted": false,
+              "net_return": 0.19530492723297055,
+              "max_drawdown": 0.16977946580658432,
+              "peak": "2020-01-20",
+              "trough": "2020-03-23",
+              "sharpe_zero_rf": 0.7615257893600703,
+              "annualized_return": 0.15134572273426605
+            },
+            "double_slippage": {
+              "turnover": 31.84862433432098,
+              "annualized_turnover": 25.15941483463601,
+              "filled_orders": 2849,
+              "fees_cny": 52422.3445678579,
+              "slippage_cny": 64374.85047999647,
+              "cost_cny": 116797.19504785437,
+              "mean_exposure": 0.8271043020967686,
+              "risk_halted": false,
+              "net_return": 0.16815707049620987,
+              "max_drawdown": 0.17225327441385807,
+              "peak": "2020-01-20",
+              "trough": "2020-03-23",
+              "sharpe_zero_rf": 0.6820873318174122,
+              "annualized_return": 0.13063874824596455
+            }
+          }
+        },
+        "signal_weeks": 68,
+        "base_increment": {
+          "S1": {
+            "annualized_mean": 0.021981101047826967,
+            "ci_low": -0.14579903044296294,
+            "ci_high": 0.142194501930479,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 319
+          },
+          "S2": {
+            "annualized_mean": 0.03871980817277645,
+            "ci_low": -0.13377827131754827,
+            "ci_high": 0.22775353816525776,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 319
+          },
+          "S3": {
+            "annualized_mean": -0.08282634725415393,
+            "ci_low": -0.2274779718219189,
+            "ci_high": 0.02683291490910928,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 319
+          },
+          "S4": {
+            "annualized_mean": 0.05382481551028246,
+            "ci_low": -0.15426447093700243,
+            "ci_high": 0.22747097870651847,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 319
+          }
+        },
+        "double_slippage_increment": {
+          "S1": {
+            "annualized_mean": 0.10833830632540212,
+            "ci_low": -0.06765580199249302,
+            "ci_high": 0.23635150196571578,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 319
+          },
+          "S2": {
+            "annualized_mean": 0.11286127558919236,
+            "ci_low": -0.08440389732229756,
+            "ci_high": 0.3273432194371217,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 319
+          },
+          "S3": {
+            "annualized_mean": -0.06346438070969176,
+            "ci_low": -0.2047221587657734,
+            "ci_high": 0.03397526821056086,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 319
+          },
+          "S4": {
+            "annualized_mean": 0.12101348030296478,
+            "ci_low": -0.11299724082040068,
+            "ci_high": 0.31095421229884773,
+            "block_days": 20,
+            "resamples": 3000,
+            "observations": 319
+          }
+        }
+      }
+    }
+  },
+  "screen": {
+    "S1": {
+      "criteria": {
+        "earlier": {
+          "top_excess": true,
+          "base_net": true,
+          "base_risk": true,
+          "double_slippage_net": true,
+          "double_slippage_risk": true
+        },
+        "original": {
+          "top_excess": false,
+          "base_net": false,
+          "base_risk": true,
+          "double_slippage_net": false,
+          "double_slippage_risk": true
+        },
+        "holdout": {
+          "top_excess": true,
+          "base_net": true,
+          "base_risk": true,
+          "double_slippage_net": true,
+          "double_slippage_risk": true
+        }
+      },
+      "development": false,
+      "holdout": true,
+      "retain": false
+    },
+    "S2": {
+      "criteria": {
+        "earlier": {
+          "top_excess": true,
+          "base_net": true,
+          "base_risk": true,
+          "double_slippage_net": true,
+          "double_slippage_risk": true
+        },
+        "original": {
+          "top_excess": false,
+          "base_net": false,
+          "base_risk": true,
+          "double_slippage_net": false,
+          "double_slippage_risk": true
+        },
+        "holdout": {
+          "top_excess": true,
+          "base_net": true,
+          "base_risk": true,
+          "double_slippage_net": true,
+          "double_slippage_risk": true
+        }
+      },
+      "development": false,
+      "holdout": true,
+      "retain": false
+    },
+    "S3": {
+      "criteria": {
+        "earlier": {
+          "top_excess": true,
+          "base_net": true,
+          "base_risk": true,
+          "double_slippage_net": true,
+          "double_slippage_risk": true
+        },
+        "original": {
+          "top_excess": false,
+          "base_net": false,
+          "base_risk": true,
+          "double_slippage_net": false,
+          "double_slippage_risk": true
+        },
+        "holdout": {
+          "top_excess": false,
+          "base_net": false,
+          "base_risk": true,
+          "double_slippage_net": false,
+          "double_slippage_risk": true
+        }
+      },
+      "development": false,
+      "holdout": false,
+      "retain": false
+    },
+    "S4": {
+      "criteria": {
+        "earlier": {
+          "top_excess": true,
+          "base_net": true,
+          "base_risk": true,
+          "double_slippage_net": true,
+          "double_slippage_risk": true
+        },
+        "original": {
+          "top_excess": false,
+          "base_net": false,
+          "base_risk": true,
+          "double_slippage_net": false,
+          "double_slippage_risk": true
+        },
+        "holdout": {
+          "top_excess": true,
+          "base_net": true,
+          "base_risk": true,
+          "double_slippage_net": true,
+          "double_slippage_risk": true
+        }
+      },
+      "development": false,
+      "holdout": true,
+      "retain": false
+    }
+  }
+}

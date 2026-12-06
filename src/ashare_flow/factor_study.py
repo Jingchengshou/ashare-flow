@@ -103,19 +103,58 @@ def forecasts(frame, cfg, with_flow, start, objectives):
 def run_arm(
     panel, frame, prepared, cfg, arm, window, prior, baseline, previous, out, *, objectives=False
 ):
-    rule = ARMS[arm]
     history = previous / window / arm
     ref = prior[window][arm]
     frozen = load_scores((baseline / arm if window == "original" else history) / "scores.csv", ref)
+    stream = forecasts(frame, cfg, arm == "price_flow", pd.Timestamp(ref["start"]), objectives)
+    return evaluate_forecasts(
+        panel,
+        frame,
+        prepared,
+        cfg,
+        arm,
+        window,
+        out,
+        stream,
+        control_name="M0" if objectives else "F0",
+        metric_fn=weekly_ranking if objectives else weekly_metrics,
+        blocks=None if objectives else BLOCKS,
+        frozen=frozen,
+        history=history,
+    )
+
+
+def evaluate_forecasts(
+    panel,
+    frame,
+    prepared,
+    cfg,
+    arm,
+    window,
+    out,
+    stream,
+    *,
+    control_name,
+    metric_fn,
+    blocks,
+    frozen=None,
+    history=None,
+):
+    """Replay a control-first stream. New periods may have no archived control."""
+    if (frozen is None) != (history is None):
+        raise ValueError("Supply both archived forecasts and books or neither")
+    rule = ARMS[arm]
     navs = {mode: {} for mode in MODES}
-    control_name = "M0" if objectives else "F0"
     variants = {}
-    result = {"rule": rule, "signal_weeks": ref["signal_weeks"]}
-    result["models" if objectives else "blocks"] = variants
-    metric_fn = weekly_ranking if objectives else weekly_metrics
-    for name, scores in forecasts(
-        frame, cfg, arm == "price_flow", pd.Timestamp(ref["start"]), objectives
-    ):
+    result = {"rule": rule, "baseline_verified": frozen is not None}
+    result["models" if blocks is None else "blocks"] = variants
+    for name, scores in stream:
+        if name in variants or (not variants and name != control_name):
+            raise ValueError("Expected unique variants starting with the control")
+        if name == control_name:
+            result["signal_weeks"] = scores.date.nunique()
+            if frozen is None:
+                frozen = scores
         print(window, arm, name, flush=True)
         keys = ["date", "symbol", "trained_through"]
         if not scores[keys].equals(frozen[keys]) or (scores.trained_through > scores.date).any():
@@ -134,8 +173,8 @@ def run_arm(
             "score_sha256": hashlib.sha256(file.read_bytes()).hexdigest(),
             "prediction": prediction_report(weekly, control, cfg.seed),
         }
-        if not objectives:
-            cols = BLOCKS.get(name, [])
+        if blocks is not None:
+            cols = blocks.get(name, [])
             observed = frame.set_index(["date", "symbol"])[cols].reindex(
                 pd.MultiIndex.from_frame(scores[["date", "symbol"]])
             )
@@ -150,7 +189,7 @@ def run_arm(
                 prepared_days=prepared,
                 fee_schedule=historical_fees,
             )
-            if name == control_name:
+            if name == control_name and history is not None:
                 verify_book(history / mode / rule, daily, orders)
             dest = folder / mode
             dest.mkdir()
@@ -172,7 +211,6 @@ def run_arm(
             for block, metrics in comparison["metrics"].items():
                 variants[block][mode].update(metrics)
         result[mode + "_increment"] = comparisons
-    result["baseline_verified"] = True
     return result
 
 
