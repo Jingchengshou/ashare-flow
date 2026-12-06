@@ -128,7 +128,8 @@ def risk_report_lines(risk, execution):
         "C": "C · 10 基点诊断",
         "D": "D · 原 10 基点",
     }
-    for key, v in path.items():
+    for key in "ABCD":
+        v = path[key]
         rows.append(
             f"| {titles[key]} | {d['closing_equity_cny'][key]:,.2f} | {pct(v['net_return'])} | "
             f"{pct(v['max_drawdown'])} | {v['cost_cny']:,.2f} |"
@@ -222,6 +223,25 @@ def public_risk(risk):
     return public
 
 
+def first_membership_difference(out):
+    tables = []
+    for code in ("A", "D"):
+        path = out / f"attribution/{code}/target-roster.csv"
+        if not path.is_file():
+            return None
+        rows = pd.read_csv(path, usecols=["date", "symbol"], dtype=str)
+        tables.append(rows.groupby("date").symbol.agg(frozenset).to_dict())
+    first, second = tables
+    return next(
+        (
+            date
+            for date in sorted(first.keys() | second.keys())
+            if first.get(date, frozenset()) != second.get(date, frozenset())
+        ),
+        None,
+    )
+
+
 def training_lines(training):
     sections = training["comparisons"]
     books, checks = training["books"], training["gate"]
@@ -290,6 +310,10 @@ def training_lines(training):
                 f"{pct(b['max_drawdown'])} | {display(b['first_halted'])} |"
             )
     contrib = continuous["return_contributions_annualized"]["joint"]
+    exposure_gaps = [
+        arms["10"]["252"]["mean_exposure"] - arms["10"]["126"]["mean_exposure"]
+        for arms in books["continuous"].values()
+    ]
     lines += [
         "",
         (
@@ -300,9 +324,45 @@ def training_lines(training):
         ),
         "",
         (
-            "各窗、各相位的指数参照、仓位匹配指数、逐年收益差、复合年化差和风险档位天数见汇总 JSON。"
-            "相位与成本全量保留。研究目标达成情况按每组账本单列。"
+            f"连续 10 基点的四相位平均仓位差介于 {pct(min(exposure_gaps))} 至 "
+            f"{pct(max(exposure_gaps))}。"
         ),
+        "",
+        "| 相位 | 连续复合年化差 | 2019–2020 净收益差 | 2021–2022 净收益差 | 2023–2026 净收益差 |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ]
+    for phase, item in continuous["phase_metrics"].items():
+        changes = [
+            books[name][phase]["10"]["252"]["net_return"]
+            - books[name][phase]["10"]["126"]["net_return"]
+            for name in ("holdout", "earlier", "course")
+        ]
+        lines.append(
+            f"| {phase} | {pct(item['annualized_difference'])} | "
+            + " | ".join(pct(change) for change in changes)
+            + " |"
+        )
+    long_books = [
+        (name, phase, mode, arms["252"])
+        for name, phases in books.items()
+        for phase, scenarios in phases.items()
+        for mode, arms in scenarios.items()
+    ]
+    worst, window, phase, mode = max((v["max_drawdown"], n, p, m) for n, p, m, v in long_books)
+    achieved = [
+        f"{names.get(n, n)}相位 {p} 的 {m} 基点"
+        for n, p, m, v in long_books
+        if v["research_target"]
+    ]
+    lines += [
+        "",
+        (
+            "各窗、各相位的指数参照、仓位匹配指数、逐年收益差、复合年化差和风险档位天数见汇总 JSON。"
+            f"252 日方案的最高收盘回撤为 {worst:.2%}，出现在 {names.get(window, window)}相位 {phase} 的 {mode} 场景。"
+        ),
+        ("同时满足年化超过 20%、回撤低于 20%、夏普超过 1 的场景为 " + "、".join(achieved) + "。")
+        if achieved
+        else "全部 252 日场景均未同时达到三个研究目标。",
     ]
     lines += [
         "",
@@ -313,6 +373,10 @@ def training_lines(training):
             f"{checks['continuous_positive_phases']['5']} 和 {checks['continuous_positive_phases']['10']}。"
         ),
     ]
+    if checks["point_gate_pass"] and checks["primary_contains_zero"]:
+        lines.append(
+            "点估计条件逐项通过且主区间跨零，按预登记仍标记证据不足。40 日块只作敏感性复核。"
+        )
     return lines
 
 
@@ -323,6 +387,7 @@ def report(out):
     )
     attribution = attribution or get(out / "attribution", "attribution.json")
     execution = get(out / "attribution", "execution-audit.json")
+    qa = get(out, "test-verification.json")
     blocked = get(out, "blocked.json")
     gate = training.get("gate", {})
     verdict = gate.get("verdict", "研究结果待完成")
@@ -338,9 +403,12 @@ def report(out):
         "blocked": bool(blocked),
     }
     if attribution:
+        attribution["first_divergences"]["target_membership"] = first_membership_difference(out)
         summary["attribution"] = public_risk(attribution)
     if execution:
         summary["h10_execution_audit"] = execution
+    if qa:
+        summary["tests"] = qa
     lines = ["# AShare Flow V2.8 风控归因与训练窗口验证", "", f"**保留 V1。{verdict}。**", ""]
     if blocked:
         lines += [blocked["reason"], ""]
@@ -360,6 +428,8 @@ def report(out):
         ]
     else:
         lines += ["本次运行尚未产生存量回放验证记录。", ""]
+    if qa:
+        lines += [f"全套软件测试 {qa['pytest_passed']} 项通过，Ruff 检查通过。", ""]
     if attribution:
         lines += risk_report_lines(attribution, execution) + [""]
     if training:

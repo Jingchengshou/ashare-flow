@@ -135,6 +135,20 @@ python -m ashare_flow.v2_study --config configs/v2.toml --stage report --out run
 
 生成冻结回放后，可运行 `python scripts/audit_v2_execution.py --run runs/v2` 独立复算累计隔夜与日内损益、整手成交、资金和仓位受限、卖出重试和费用。
 
+
+## V2.8 风控归因与训练窗口
+
+[预登记方案](docs/v2-8-protocol.md) · [实验报告](docs/v2-8-study.md) · [结果与检验](docs/v2-8-summary.json)
+
+V2.8 用连续开发期三个固定历史档案和 V2 存量分数。保留期及已看过的量价延伸独立记载。H10 的替代风控只用于回放归因，主研究比较 H5 的 126 与 252 日训练窗。
+
+```bash
+python -m ashare_flow.v28_study --config configs/v2-8.toml --prior runs/v2-final --out runs/v2-8 --resume
+python -m ashare_flow.v28_study --out runs/v2-8 --stage report
+```
+
+固定档案缺失时可按 V2 的课程、Qlib 和 H00300 命令恢复开发期输入。V2.8 可按原模型和日历重算缺失的三张 V2 分数表，并核对固定哈希。单阶段可用 `--stage verify`、`--stage attribution` 或 `--stage windows`，模型检查点支持续跑。以新的输出目录保存来源或代码变化后的实验。原始行情、资金流、预测、订单与模型权重留在本地运行目录。
+
 ## 从哪个文件开始读
 
 | 文件 | 职责 |
