@@ -15,3 +15,9 @@ bootstrap_seed = 42
 bootstrap_repeats = 3000
 daily_blocks = [20, 40]
 weekly_blocks = [4, 8]
+
+[windows]
+holdout = ["2019-09-06", "2020-12-31"]
+earlier = ["2021-09-10", "2022-12-30"]
+course = ["2023-09-08", "2026-06-12"]
+continuous = ["2020-03-20", "2026-06-12"]
