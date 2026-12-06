@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 
 
-def weekly_ranking(scores: pd.DataFrame, frame: pd.DataFrame, k: int) -> pd.DataFrame:
+def weekly_ranking(scores: pd.DataFrame, frame: pd.DataFrame, k: int, *, as_of=None) -> pd.DataFrame:
     """Evaluate fully observed signal dates before applying the portfolio buffer.
 
     Rank IC uses average ranks for ties. Top-k selection and realized relevance
@@ -18,7 +18,7 @@ def weekly_ranking(scores: pd.DataFrame, frame: pd.DataFrame, k: int) -> pd.Data
         how="left",
         validate="1:1",
     )
-    as_of = frame.date.max()
+    as_of = frame.date.max() if as_of is None else pd.Timestamp(as_of)
     weights = 1 / np.log2(np.arange(k) + 2)
     rows = []
     for day, group in sample.groupby("date"):

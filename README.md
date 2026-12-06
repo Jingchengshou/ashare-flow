@@ -107,6 +107,34 @@ ashare-flow --demo --config configs/research.toml --out runs/demo
 
 每次选择新的输出目录。模拟集包含 48 只虚构股票、500 个工作日、一次停牌和一次封涨停示例，日期并未使用真实交易所日历。模拟资金流只与当日价格及噪声有关。它适用于排查代码问题，不能检验真实收益。
 
+## V2 滚动重训研究
+
+[预登记协议](docs/v2-protocol.md) · [实验报告](docs/v2-study.md) · [进度](docs/v2-progress.md)
+
+在独立研究分支运行。先按协议和附带数据工具准备固定版的 `data/course`、`data/earlier`、`data/holdout`、`data/cn_data.zip`、`data/H00300.csv`。锁参验证另需 `data/reserve`。可用 `--help` 查看路径覆盖选项。可选算法和画图依赖通过 `python -m pip install -e ".[dev,v2]"` 安装。
+
+可用下列命令恢复已登记的免费学术数据。Git blob 与 SHA-256 通过后才将文件登记为就绪。网络恢复后重执行同一个命令可续下。
+
+```bash
+python -m ashare_flow.v2_data --only course --workers 20
+python -m ashare_flow.v2_data --only qlib
+python -m ashare_flow.v2_data --only benchmark
+```
+
+保留历史的原文件可提前暂存并核验字节哈希。运行 `--stage freeze` 生成冻结记录后，可用 `python -m ashare_flow.v2_data --only benchmark --windows reserve` 纳入该期 H00300，再运行锁定检验。Windows 临时路径较长时，可给 pytest 传入工作区内的短路径，例如 `--basetemp ../pt-v2`。
+
+```bash
+python -m ashare_flow.v2_study --config configs/v2.toml --stage preflight --out runs/v2
+python -m ashare_flow.v2_study --config configs/v2.toml --stage development --out runs/v2 --resume
+python -m ashare_flow.v2_study --config configs/v2.toml --stage freeze --out runs/v2 --resume
+python -m ashare_flow.v2_study --config configs/v2.toml --stage locked-test --out runs/v2 --resume
+python -m ashare_flow.v2_study --config configs/v2.toml --stage report --out runs/v2 --resume
+```
+
+`--stage all` 顺序运行四个环节。检查点绑定输入内容、代码与协议版本、参数及依赖。数据变化后使用新输出目录，保留原记录。报告仅消费当前运行目录中已有的真实结果。开发初期和部分来源缺失时，状态记录会列出受影响的实验。运行目录中的逐股信号、日账、委托与权重应留在本地。
+
+生成冻结回放后，可运行 `python scripts/audit_v2_execution.py --run runs/v2` 独立复算累计隔夜与日内损益、整手成交、资金和仓位受限、卖出重试和费用。
+
 ## 从哪个文件开始读
 
 | 文件 | 职责 |

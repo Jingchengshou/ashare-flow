@@ -1,0 +1,49 @@
+# 路径相对仓库根目录，CLI 允许覆盖本地位置。
+[paths]
+course = "data/course"
+earlier = "data/earlier"
+holdout = "data/holdout"
+reserve = "data/reserve"
+qlib = "data/cn_data.zip"
+benchmark = "data/H00300.csv"
+
+[design]
+seed = 42
+train_days = 126
+long_train_days = 252
+horizons = [5, 10, 20]
+refit_weeks = 4
+top_k = 30
+drawdown_limit = 0.30
+slippage_bps = [5, 10, 20]
+delay_sessions = 1
+bootstrap_repeats = 3000
+daily_blocks = [20, 40]
+weekly_blocks = [4, 8]
+expert_min_days = 60
+algorithm_threads = 1
+tree_count = 60
+algorithms = ["lightgbm", "xgboost", "catboost"]
+
+[windows.holdout]
+preheat = "2019-01-02"
+start = "2019-09-06"
+end = "2020-12-31"
+
+[windows.earlier]
+preheat = "2021-01-04"
+start = "2021-09-03"
+end = "2022-12-30"
+
+[windows.course]
+preheat = "2023-01-03"
+start = "2023-09-01"
+end = "2026-06-12"
+
+[windows.later]
+start = "2026-06-12"
+end = "2026-09-30"
+
+[windows.reserve]
+preheat = "2016-02-01"
+end = "2018-12-28"

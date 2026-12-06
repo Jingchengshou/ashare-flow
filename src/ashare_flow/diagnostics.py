@@ -24,9 +24,11 @@ def _increment(gap: np.ndarray, seed: int) -> dict:
     return result
 
 
-def block_interval(gap, seed, *, block, repeats=3000, scale=1):
+def block_interval(gap, seed, *, block, repeats=3000, scale=1, alpha=0.05):
     """Percentile interval for a scaled paired mean, resampling contiguous blocks."""
     n = len(gap)
+    if not 0 < alpha < 1:
+        raise ValueError("Expected an error probability strictly between 0 and 1")
     if block < 1 or repeats < 1 or n < 2 * block or not np.isfinite(gap).all():
         raise ValueError("Expected finite differences and at least two complete blocks")
     # Sampling the difference keeps the two arms paired on every trading day.
@@ -36,7 +38,7 @@ def block_interval(gap, seed, *, block, repeats=3000, scale=1):
     lengths = np.minimum(block, n - np.arange(0, n, block))
     starts = rng.integers(0, n - block + 1, size=(repeats, len(lengths)))
     totals = (prefix[starts + lengths] - prefix[starts]).sum(axis=1)
-    return np.quantile(totals * (scale / n), [0.025, 0.975])
+    return np.quantile(totals * (scale / n), [alpha / 2, 1 - alpha / 2])
 
 
 def _metrics(nav: pd.Series, returns: pd.Series) -> dict:
