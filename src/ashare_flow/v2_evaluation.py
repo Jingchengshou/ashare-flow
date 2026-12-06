@@ -410,11 +410,13 @@ def reserve_gate(reference, candidate, *, pressures, candidate_selected=True):
         }
     stress = pressures.get("20bps", pressures.get("20"))
     delay = pressures.get("delay")
-    pressure_complete = all(isinstance(x, dict) and isinstance(x.get("touched"), bool)
-                            for x in (stress, delay))
+    pressure_complete = stress is not None and delay is not None and all(
+        isinstance(row, dict) and isinstance(row.get("touched"), bool)
+        for row in pressures.values()
+    )
     numerical_pass = complete and pressure_complete and all(
         all(row.values()) for row in comparisons.values()
-    ) and not any(row["touched"] for row in (stress, delay))
+    ) and not any(row["touched"] for row in pressures.values())
     return {
         "scenarios": comparisons,
         "pressures": pressures,

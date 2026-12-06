@@ -182,3 +182,23 @@ def test_paired_daily_blocks_pressure_date_and_reserve_eligibility():
     assert not diagnostic["eligible_for_observation"]
     incomplete = reserve_gate(both, both, pressures={"20": safe})
     assert not incomplete["audit_complete"]
+
+
+def test_pressure_gate_vetoes_also_on_a_development_window_touch():
+    scenarios = {bps: {"net_return": 0.02, "max_drawdown": 0.15} for bps in (5, 10)}
+    baseline = {"20": {"touched": False}, "delay": {"touched": False}}
+    untouched = reserve_gate(
+        scenarios, scenarios, pressures={**baseline, "continuous/delay": {"touched": False}}
+    )
+    assert untouched["eligible_for_observation"]
+
+    touched = reserve_gate(
+        scenarios, scenarios, pressures={**baseline, "continuous/delay": {"touched": True}}
+    )
+    assert touched["audit_complete"]
+    assert not touched["numerical_gate_passed"]
+    assert not touched["eligible_for_observation"]
+
+    incomplete = reserve_gate(scenarios, scenarios, pressures={**baseline, "continuous/delay": {}})
+    assert not incomplete["audit_complete"]
+    assert not incomplete["eligible_for_observation"]

@@ -133,6 +133,8 @@ python -m ashare_flow.v2_study --config configs/v2.toml --stage report --out run
 
 `--stage all` 顺序运行四个环节。检查点绑定输入内容、代码与协议版本、参数及依赖。数据变化后使用新输出目录，保留原记录。报告仅消费当前运行目录中已有的真实结果。开发初期和部分来源缺失时，状态记录会列出受影响的实验。运行目录中的逐股信号、日账、委托与权重应留在本地。
 
+生成冻结回放后，可运行 `python scripts/audit_v2_execution.py --run runs/v2` 独立复算累计隔夜与日内损益、整手成交、资金和仓位受限、卖出重试和费用。
+
 ## 从哪个文件开始读
 
 | 文件 | 职责 |
