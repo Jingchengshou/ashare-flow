@@ -60,6 +60,7 @@ def simulate(
     allocation=None,
     observe_close=None,
     execution_delay_sessions: int = 0,
+    risk_policy=None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Simulate on a validated dense panel. All amounts are CNY.
 
@@ -76,6 +77,8 @@ def simulate(
     the signal close. observe_close receives marked weights before new signals.
     One extra execution session keeps the original close's buffered selection.
     A tighter risk cap can reduce those weights without reselecting the roster.
+    Optional risk_policy(drawdown, limit) supplies a close-based cap for offline
+    counterfactual replays. A zero cap latches the same permanent halt.
     Factor changes approximate reinvestment at the open, including cash in lieu
     of fractional shares. Exact dividends, taxes and settlement dates require a
     separate corporate-action ledger.
@@ -86,6 +89,7 @@ def simulate(
         raise ValueError("Choose either a dynamic policy or a fixed hold_rank")
     if type(execution_delay_sessions) is not int or execution_delay_sessions not in (0, 1):
         raise ValueError("Execution supports zero or one extra session")
+    cap_for_drawdown = risk_cap if risk_policy is None else risk_policy
     if scores.empty or scores.duplicated(["date", "symbol"]).any():
         raise ValueError("Expected nonempty, unique daily scores")
     if not np.isfinite(scores.score).all():
@@ -215,7 +219,7 @@ def simulate(
         peak = max(peak, equity)
         drawdown = 1 - equity / peak
         previous_cap = cap
-        cap = 0.0 if halted else risk_cap(drawdown, config.drawdown_limit)
+        cap = 0.0 if halted else cap_for_drawdown(drawdown, config.drawdown_limit)
         halted = cap == 0
         if market_caps is not None:
             cap = min(cap, float(market_caps.at[date]))
