@@ -1,0 +1,18 @@
+# 仅作软件验证的模拟本金，研发预算与账户本金分开。
+initial_cash = 1000000.0
+top_k = 30
+max_weight = 0.05
+drawdown_limit = 0.30
+
+# 费用用小数，滑点用基点。真实数据须按券商及历史费率调整。
+commission = 0.00025
+min_commission = 5.0
+transfer_fee = 0.00001
+stamp_tax = 0.0005
+slippage_bps = 5.0
+
+# 每周末收盘打分。每隔四个信号日重训一次，剔除尚未到期的标签。
+train_days = 126
+refit_weeks = 4
+horizon = 5
+seed = 42

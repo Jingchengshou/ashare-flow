@@ -1,1 +1,73 @@
-# ashare-flow
+# AShare Flow · A 股资金行为研究
+
+一个离线研究项目。它用同一股票池、训练窗口和执行规则，同时跑两组 LightGBM，检验大额主动买卖信息能否改善未来五个交易日的相对收益排序。
+
+| 实验 | 特征 | 需要回答的问题 |
+| --- | --- | --- |
+| `price` | 6 个量价指标 | 仅靠量价能得到怎样的排序和净值？ |
+| `price_flow` | 量价加 5 个资金指标 | 资金行为对 Rank IC、扣费收益和回撤有多少增量？ |
+
+**当前阶段为研究原型。** 内置数据完全虚构。未接入券商、实盘委托、在线数据服务或账户密钥。大额主动买卖只反映成交压力，无法据此确认交易者身份。
+
+## 五分钟跑通
+
+建议使用 Python 3.12，在解压后的项目根目录执行。先创建虚拟环境。
+
+```bash
+python -m venv .venv
+```
+
+Windows PowerShell 用 `.\.venv\Scripts\Activate.ps1` 激活。macOS 或 Linux 用 `source .venv/bin/activate` 激活。
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest -q
+ashare-flow --demo --config configs/research.toml --out runs/demo
+```
+
+每次选择新的输出目录。模拟集包含 48 只虚构股票、500 个工作日、一次停牌和一次封涨停示例，日期并未使用真实交易所日历。模拟资金流只与当日价格及噪声有关。它适用于排查代码问题，不能检验真实收益。
+
+## 从哪个文件开始读
+
+| 文件 | 职责 |
+| --- | --- |
+| [configs/research.toml](configs/research.toml) | 模拟资金、选股数量、风险预算、费用、训练窗口 |
+| [data.py](src/ashare_flow/data.py) | 生成模拟数据，校验行情、资金和可交易标记 |
+| [tushare_csv.py](src/ashare_flow/tushare_csv.py) | 合并本地 Tushare 导出表，统一金额单位 |
+| [features.py](src/ashare_flow/features.py) | 构建量价和资金流向特征 |
+| [model.py](src/ashare_flow/model.py) | 构造标签，滚动训练并输出截面预测 |
+| [backtest.py](src/ashare_flow/backtest.py) | 按日记账、次日开盘模拟成交、回撤降仓 |
+| [cli.py](src/ashare_flow/cli.py) | 运行对照实验并保存账单和汇总 |
+| [tests](tests) | 检查交易时点、训练隔离、数据单位和风险规则 |
+
+## 如何读实验结果
+
+先读 `runs/demo/summary.json` 的 `source` 和 `config`，再读 `flow_minus_price`。其中每项按加入资金因子后的值减去量价基线计算。净收益和 Rank IC 越高越好，最大回撤按正数记录，差值为正表示风险增加。小数 0.01 对收益率表示一个百分点。
+
+每组都有四张可追溯的表。
+
+| 输出 | 查看内容 |
+| --- | --- |
+| `scores.csv` | 信号日、代码、预测分数、训练标签最晚实现日 |
+| `daily.csv` | 每日权益、现金、实际仓位、回撤、下一日仓位上限与暂停状态 |
+| `orders.csv` | 方向、请求股数、成交股数、含滑点价格、费用、受阻原因 |
+| `ic.csv` | 已到期信号截面的 Spearman 秩相关系数 |
+
+累计净收益按末日收盘权益计算，未假定期末全部清仓。年化口径为 252 个交易日，不满 252 个收益观测时不报年化收益。夏普比率假设无风险收益为零。单边换手为全期成交额除以两倍日均权益。费用字段不含已计入成交价格的滑点。
+
+## 接入自己的数据
+
+按 [数据约定](docs/data.md) 准备经过授权的 CSV，在本地运行。原始数据、实验结果与密钥均不应提交到 GitHub。
+
+```bash
+python -m ashare_flow.tushare_csv --daily data/daily.csv --flow data/moneyflow.csv --metadata data/metadata.csv --out data/panel.csv
+ashare-flow --csv data/panel.csv --config configs/research.toml --out runs/real-01
+```
+
+已具备标准面板时直接运行第二行。更新参数后换一个输出目录，保留原实验供比较。
+
+## 研究边界
+
+默认 100 万元是可修改的模拟本金。默认 30% 是最大回撤容忍目标，25% 触发下一开盘尝试清仓并暂停，无法保证损失上限。详见 [研究协议和执行假设](docs/research.md)。
+
+首版支持固定代码集合、逐日变化的入池资格和普通整手交易。后续重点为上市退市生命周期、历史费率、精确分红送转、全收益基准以及跨时期稳定性检验。完成真实数据核验前，不根据模拟收益选择资金规模。
