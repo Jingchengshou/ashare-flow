@@ -39,8 +39,22 @@ def select_targets(ranked, positions, top_k, hold_rank=None):
     return [s for s in leaders if s in selected]
 
 
+def quote_days(panel):
+    """Precompute quotes once for multiple independent replays of the same sample."""
+    for date, frame in panel.groupby("date", sort=True):
+        yield date, {r.symbol: r for r in frame.itertuples(index=False)}
+
+
 def simulate(
-    panel, scores, config, *, check_eligibility=True, hold_rank=None
+    panel,
+    scores,
+    config,
+    *,
+    check_eligibility=True,
+    hold_rank=None,
+    policy=None,
+    prepared_days=None,
+    fee_schedule=None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Simulate on a validated dense panel. All amounts are CNY.
 
@@ -52,6 +66,8 @@ def simulate(
     of fractional shares. Exact dividends, taxes and settlement dates require a
     separate corporate-action ledger.
     """
+    if policy is not None and hold_rank is not None:
+        raise ValueError("Choose either a dynamic policy or a fixed hold_rank")
     if scores.empty or scores.duplicated(["date", "symbol"]).any():
         raise ValueError("Expected nonempty, unique daily scores")
     if not np.isfinite(scores.score).all():
@@ -68,8 +84,11 @@ def simulate(
     daily, orders = [], []
     previous = {}
     selection = None
-    for date, frame in bars.groupby("date", sort=True):
-        quotes = {r.symbol: r for r in frame.itertuples(index=False)}
+    start = min(signals)
+    for date, quotes in quote_days(bars) if prepared_days is None else prepared_days:
+        if date < start:
+            continue
+        rates = config if fee_schedule is None else fee_schedule(date, config)
         for symbol in list(positions):
             ratio = quotes[symbol].adj_factor / previous[symbol].adj_factor
             if ratio == 1:
@@ -123,14 +142,14 @@ def simulate(
                 elif side == "buy":
                     max_qty = floor(max(0, min(cash / price, remaining / bar.open)))
                     qty = min(qty, max_qty) // lot * lot
-                    while qty and qty * price + _fee(qty * price, side, config) > cash:
+                    while qty and qty * price + _fee(qty * price, side, rates) > cash:
                         qty -= lot
                     if not qty:
                         status = "insufficient_cash"
-                elif qty * price + cash < _fee(qty * price, side, config):
+                elif qty * price + cash < _fee(qty * price, side, rates):
                     qty, status = 0, "insufficient_cash"
 
-                fee = _fee(qty * price, side, config) if qty else 0.0
+                fee = _fee(qty * price, side, rates) if qty else 0.0
                 if qty:
                     cash -= direction * qty * price + fee
                     remaining -= direction * qty * bar.open
@@ -156,7 +175,10 @@ def simulate(
         selection = None
         if date in signals:
             eligible = [s for s in signals[date] if not check_eligibility or quotes[s].eligible]
-            selection = select_targets(eligible, positions, config.top_k, hold_rank)
+            if policy is None:
+                selection = select_targets(eligible, positions, config.top_k, hold_rank)
+            else:
+                selection = policy(date, eligible, positions, equity, cap, rates)
         previous = quotes
 
     return (

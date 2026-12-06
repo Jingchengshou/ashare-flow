@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="516" viewBox="0 0 1080 516" role="img" aria-labelledby="title desc">
+<title id="title">B5 相对 B1 的单边换手变化及累计净收益差</title>
+<desc id="desc">五组比较都减少换手。仅早期两组亏损收窄，原区间两组和后续量价组收益降低。</desc>
+<rect width="1080" height="516" rx="14" fill="#f7fafc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, WenQuanYi Zen Hei, sans-serif">
+<text x="35" y="48" font-size="26" fill="#17364b" font-weight="700" text-anchor="start">换仓成本门槛降低了换手，收益改善只出现在早期窗口</text>
+<text x="36" y="82" font-size="16" fill="#52697a" font-weight="400" text-anchor="start">B5 成本门槛与 B1 固定保留前 45 名对比   ·   单边滑点 5 个基点</text>
+<rect x="30.00" y="105" width="1020.00" height="42" rx="6" fill="#e4edf2"/>
+<text x="44" y="132" font-size="16" fill="#17364b" font-weight="600" text-anchor="start">时段与模型</text>
+<text x="340" y="132" font-size="16" fill="#17364b" font-weight="600" text-anchor="start">单边换手降幅（%）</text>
+<text x="685" y="132" font-size="16" fill="#17364b" font-weight="600" text-anchor="start">累计净收益差（百分点）</text>
+<text x="44" y="186" font-size="16" fill="#52697a" font-weight="400" text-anchor="start">2021–22</text>
+<text x="198" y="186" font-size="16" fill="#17364b" font-weight="600" text-anchor="start">量价</text>
+<rect x="340.00" y="171" width="104.35" height="18" rx="3" fill="#427599"/>
+<text x="454.35492930886096" y="186" font-size="16" fill="#427599" font-weight="600" text-anchor="start">20.1%</text>
+<rect x="927.00" y="171" width="27.17" height="18" rx="3" fill="#05776e"/>
+<text x="963.1717336262882" y="186" font-size="16" fill="#05776e" font-weight="600" text-anchor="start">+1.81</text>
+<text x="44" y="241" font-size="16" fill="#52697a" font-weight="400" text-anchor="start">2021–22</text>
+<text x="198" y="241" font-size="16" fill="#17364b" font-weight="600" text-anchor="start">量价＋资金</text>
+<rect x="340.00" y="226" width="218.88" height="18" rx="3" fill="#427599"/>
+<text x="568.8828567772975" y="241" font-size="16" fill="#427599" font-weight="600" text-anchor="start">42.1%</text>
+<rect x="927.00" y="226" width="12.85" height="18" rx="3" fill="#05776e"/>
+<text x="948.8547047410307" y="241" font-size="16" fill="#05776e" font-weight="600" text-anchor="start">+0.86</text>
+<rect x="34.00" y="262" width="1012.00" height="1" rx="0" fill="#d3dfe6"/>
+<text x="44" y="296" font-size="16" fill="#52697a" font-weight="400" text-anchor="start">2023–26</text>
+<text x="198" y="296" font-size="16" fill="#17364b" font-weight="600" text-anchor="start">量价</text>
+<rect x="340.00" y="281" width="153.11" height="18" rx="3" fill="#427599"/>
+<text x="503.1110902289581" y="296" font-size="16" fill="#427599" font-weight="600" text-anchor="start">29.4%</text>
+<rect x="755.37" y="281" width="171.63" height="18" rx="3" fill="#b14131"/>
+<text x="746.3703851055328" y="296" font-size="16" fill="#b14131" font-weight="600" text-anchor="end">-11.44</text>
+<text x="44" y="351" font-size="16" fill="#52697a" font-weight="400" text-anchor="start">2023–26</text>
+<text x="198" y="351" font-size="16" fill="#17364b" font-weight="600" text-anchor="start">量价＋资金</text>
+<rect x="340.00" y="336" width="142.63" height="18" rx="3" fill="#427599"/>
+<text x="492.6261700468792" y="351" font-size="16" fill="#427599" font-weight="600" text-anchor="start">27.4%</text>
+<rect x="719.70" y="336" width="207.30" height="18" rx="3" fill="#b14131"/>
+<text x="710.7019896118525" y="351" font-size="16" fill="#b14131" font-weight="600" text-anchor="end">-13.82</text>
+<rect x="34.00" y="372" width="1012.00" height="1" rx="0" fill="#d3dfe6"/>
+<text x="44" y="406" font-size="16" fill="#52697a" font-weight="400" text-anchor="start">2026 年 6–9 月</text>
+<text x="198" y="406" font-size="16" fill="#17364b" font-weight="600" text-anchor="start">量价</text>
+<rect x="340.00" y="391" width="36.25" height="18" rx="3" fill="#427599"/>
+<text x="386.2498315917383" y="406" font-size="16" fill="#427599" font-weight="600" text-anchor="start">7.0%</text>
+<rect x="893.37" y="391" width="33.63" height="18" rx="3" fill="#b14131"/>
+<text x="884.3653754060572" y="406" font-size="16" fill="#b14131" font-weight="600" text-anchor="end">-2.24</text>
+<rect x="340.00" y="154" width="1.20" height="266" rx="0" fill="#99adb9"/>
+<rect x="927.00" y="154" width="1.20" height="266" rx="0" fill="#99adb9"/>
+<text x="927" y="442" font-size="13" fill="#52697a" font-weight="400" text-anchor="middle">0</text>
+<text x="36" y="481" font-size="15" fill="#52697a" font-weight="400" text-anchor="start">三段分别从现金开始。后续窗口只有 76 个日收益，缺少同口径资金流数据。正值表示 B5 收益更高。</text>
+</g>
+</svg>

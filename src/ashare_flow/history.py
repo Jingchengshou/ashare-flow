@@ -1,4 +1,4 @@
-"""Offline adapter for the 2023–26 CSI 300 main-board research sample.
+"""Offline adapter for the 2021–26 CSI 300 main-board research sample.
 
 No network, credentials, or live orders. See docs/first-study.md for source
 versions. This adapter expects the documented archive layout and date range.
@@ -15,6 +15,7 @@ from .data import COLUMNS, FLOWS, PRICES, validate_panel
 # Exchanged A shares become tradable on these dates. Retain the claim under
 # its old key for liquidation only, valued with the successor's quotes.
 EXCHANGES = {
+    "600068.SH": ("2021-09-28", "601868.SH", 4.4337),
     "600837.SH": ("2025-03-17", "601211.SH", 0.62),
     "601989.SH": ("2025-09-16", "600150.SH", 0.1339),
 }
@@ -111,11 +112,11 @@ def _exchange(df, old, effective, new, ratio):
     df.loc[ix, ["eligible", "can_buy"]] = False
 
 
-def load_study(root: Path, qlib_zip: Path):
+def load_study(root: Path, qlib_zip: Path, *, start=20230103, end=20260612):
     """Return validated daily rows plus an audit of coverage and reconciliation."""
     cal = pd.read_csv(root / "trade_cal.csv")
     days = cal.loc[
-        (cal.exchange == "SSE") & cal.is_open.eq(1) & cal.cal_date.between(20230103, 20260612),
+        (cal.exchange == "SSE") & cal.is_open.eq(1) & cal.cal_date.between(start, end),
         "cal_date",
     ]
     dates = pd.DatetimeIndex(pd.to_datetime(days.astype(str))).sort_values()
