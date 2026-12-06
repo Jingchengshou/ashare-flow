@@ -1,0 +1,23 @@
+v2_config = "configs/v2.toml"
+baseline = "runs/v2-final"
+out = "runs/v2-8"
+raw_start = "2019-01-02"
+v2_anchor = "2020-03-20"
+data_end = "2026-06-12"
+phases = [0, 1, 2, 3]
+train_days = [126, 252]
+scenario_ids = ["5", "10", "20", "delay"]
+fixed_trade_bps = 10
+permanent_halt_at = 0.25
+diagnostic_exit_at = 0.30
+fallback_cap = 0.20
+bootstrap_seed = 42
+bootstrap_repeats = 3000
+daily_blocks = [20, 40]
+weekly_blocks = [4, 8]
+
+[windows]
+holdout = ["2019-09-06", "2020-12-31"]
+earlier = ["2021-09-10", "2022-12-30"]
+course = ["2023-09-08", "2026-06-12"]
+continuous = ["2020-03-20", "2026-06-12"]

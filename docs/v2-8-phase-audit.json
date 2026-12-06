@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "exchange_sessions": 1804,
+  "common_signal_first": "2020-04-10",
+  "common_signal_last": "2026-06-05",
+  "common_signals": 316,
+  "common_score_rows_per_arm": 81303,
+  "refits_verified": 638,
+  "checkpoint_files_sha256_verified": 1276
+}
