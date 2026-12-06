@@ -19,6 +19,16 @@ def _increment(gap: np.ndarray, seed: int) -> dict:
     if n < 2 * block:
         return result
 
+    low, high = block_interval(gap, seed, block=block, repeats=repeats, scale=252)
+    result.update(ci_low=float(low), ci_high=float(high), resamples=repeats)
+    return result
+
+
+def block_interval(gap, seed, *, block, repeats=3000, scale=1):
+    """Percentile interval for a scaled paired mean, resampling contiguous blocks."""
+    n = len(gap)
+    if block < 1 or repeats < 1 or n < 2 * block or not np.isfinite(gap).all():
+        raise ValueError("Expected finite differences and at least two complete blocks")
     # Sampling the difference keeps the two arms paired on every trading day.
     # Prefix sums avoid allocating a (repeats, n) array of daily returns.
     prefix = np.r_[0.0, gap.cumsum()]
@@ -26,9 +36,7 @@ def _increment(gap: np.ndarray, seed: int) -> dict:
     lengths = np.minimum(block, n - np.arange(0, n, block))
     starts = rng.integers(0, n - block + 1, size=(repeats, len(lengths)))
     totals = (prefix[starts + lengths] - prefix[starts]).sum(axis=1)
-    low, high = np.quantile(totals * (252 / n), [0.025, 0.975])
-    result.update(ci_low=float(low), ci_high=float(high), resamples=repeats)
-    return result
+    return np.quantile(totals * (scale / n), [0.025, 0.975])
 
 
 def _metrics(nav: pd.Series, returns: pd.Series) -> dict:

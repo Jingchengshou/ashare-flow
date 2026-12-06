@@ -5,6 +5,7 @@ import pandas as pd
 from lightgbm import LGBMRegressor
 
 from .config import Config
+from .factor_blocks import BLOCKS
 from .features import BASE_FEATURES, FLOW_FEATURES
 
 
@@ -19,9 +20,15 @@ def label_panel(features: pd.DataFrame, horizon: int) -> pd.DataFrame:
     return df
 
 
-def walk_forward(frame: pd.DataFrame, cfg: Config, with_flow: bool) -> pd.DataFrame:
+def walk_forward(
+    frame: pd.DataFrame, cfg: Config, with_flow: bool, *, block: str = "F0"
+) -> pd.DataFrame:
     """Re-fit on mature daily labels only. Predict on each week's last session."""
-    cols = BASE_FEATURES + (FLOW_FEATURES if with_flow else [])
+    if block != "F0" and block not in BLOCKS:
+        raise ValueError("Expected a single registered feature block or F0")
+    if block == "F1" and not with_flow:
+        raise ValueError("Flow persistence requires the price-plus-flow model")
+    cols = BASE_FEATURES + (FLOW_FEATURES if with_flow else []) + BLOCKS.get(block, [])
     dates = pd.DatetimeIndex(frame.date.unique()).sort_values()
     weeks = dates.to_period("W-FRI")
     signals = np.flatnonzero(weeks[:-1] != weeks[1:])

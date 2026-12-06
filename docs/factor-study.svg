@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="540" viewBox="0 0 1120 540" role="img" aria-labelledby="title desc">
+<title id="title">风险质量提高全池排序相关性，前 30 名跑赢比例与累计净收益却下降</title>
+<desc id="desc">B2 资金模型在原区间的五组对照。原特征累计收益最高，四组新增因子的前 30 名跑赢比例都低于基线。</desc>
+<rect width="1120" height="540" rx="14" fill="#f7fafc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="34" y="49" font-size="27" fill="#183750" font-weight="700" text-anchor="start">全池排序更准，前 30 名未必更强</text>
+<text x="35" y="82" font-size="16" fill="#4a6377" font-weight="400" text-anchor="start">量价＋资金 B2   /   2023.09.01 至 2026.06.12   /   每次仅增加一组因子</text>
+<rect x="30.00" y="108" width="1060.00" height="45" fill="#e6eef4" rx="4"/>
+<text x="43" y="137" font-size="16" fill="#183750" font-weight="600" text-anchor="start">新增特征</text>
+<text x="245" y="137" font-size="16" fill="#183750" font-weight="600" text-anchor="start">全池 Rank IC</text>
+<text x="483" y="137" font-size="16" fill="#183750" font-weight="600" text-anchor="start">前 30 名跑赢比例</text>
+<text x="760" y="137" font-size="16" fill="#183750" font-weight="600" text-anchor="start">累计净收益</text>
+<text x="44" y="193" font-size="16" fill="#3f5e9b" font-weight="700" text-anchor="start">F0</text>
+<text x="91" y="193" font-size="16" fill="#183750" font-weight="600" text-anchor="start">原特征</text>
+<rect x="245.00" y="186" width="134.00" height="4" fill="#d6e2ea" rx="2"/>
+<circle cx="289.60" cy="188" r="6" fill="#3f5e9b"/>
+<text x="394" y="193" font-size="15" fill="#3f5e9b" font-weight="600" text-anchor="start">0.0393</text>
+<rect x="483.00" y="186" width="146.00" height="4" fill="#d6e2ea" rx="2"/>
+<circle cx="612.43" cy="188" r="6" fill="#3f5e9b"/>
+<text x="645" y="193" font-size="15" fill="#3f5e9b" font-weight="600" text-anchor="start">51.42%</text>
+<rect x="760.00" y="179" width="223.27" height="18" fill="#3f5e9b" rx="2"/>
+<text x="993.2667514393357" y="193" font-size="15" fill="#3f5e9b" font-weight="600" text-anchor="start">60.34%</text>
+<text x="44" y="249" font-size="16" fill="#65849c" font-weight="700" text-anchor="start">F1</text>
+<text x="91" y="249" font-size="16" fill="#183750" font-weight="400" text-anchor="start">资金持续性</text>
+<rect x="245.00" y="242" width="134.00" height="4" fill="#d6e2ea" rx="2"/>
+<circle cx="281.11" cy="244" r="6" fill="#65849c"/>
+<text x="394" y="249" font-size="15" fill="#65849c" font-weight="600" text-anchor="start">0.0385</text>
+<rect x="483.00" y="242" width="146.00" height="4" fill="#d6e2ea" rx="2"/>
+<circle cx="599.49" cy="244" r="6" fill="#65849c"/>
+<text x="645" y="249" font-size="15" fill="#65849c" font-weight="600" text-anchor="start">51.28%</text>
+<rect x="760.00" y="235" width="222.34" height="18" fill="#65849c" rx="2"/>
+<text x="992.343371146972" y="249" font-size="15" fill="#65849c" font-weight="600" text-anchor="start">60.09%</text>
+<text x="44" y="305" font-size="16" fill="#65849c" font-weight="700" text-anchor="start">F2</text>
+<text x="91" y="305" font-size="16" fill="#183750" font-weight="400" text-anchor="start">相对强度</text>
+<rect x="245.00" y="298" width="134.00" height="4" fill="#d6e2ea" rx="2"/>
+<circle cx="286.53" cy="300" r="6" fill="#65849c"/>
+<text x="394" y="305" font-size="15" fill="#65849c" font-weight="600" text-anchor="start">0.0390</text>
+<rect x="483.00" y="298" width="146.00" height="4" fill="#d6e2ea" rx="2"/>
+<circle cx="597.33" cy="300" r="6" fill="#65849c"/>
+<text x="645" y="305" font-size="15" fill="#65849c" font-weight="600" text-anchor="start">51.25%</text>
+<rect x="760.00" y="291" width="172.23" height="18" fill="#65849c" rx="2"/>
+<text x="942.2309579363052" y="305" font-size="15" fill="#65849c" font-weight="600" text-anchor="start">46.55%</text>
+<text x="44" y="361" font-size="16" fill="#65849c" font-weight="700" text-anchor="start">F3</text>
+<text x="91" y="361" font-size="16" fill="#183750" font-weight="400" text-anchor="start">量价结构</text>
+<rect x="245.00" y="354" width="134.00" height="4" fill="#d6e2ea" rx="2"/>
+<circle cx="282.99" cy="356" r="6" fill="#65849c"/>
+<text x="394" y="361" font-size="15" fill="#65849c" font-weight="600" text-anchor="start">0.0387</text>
+<rect x="483.00" y="354" width="146.00" height="4" fill="#d6e2ea" rx="2"/>
+<circle cx="569.29" cy="356" r="6" fill="#65849c"/>
+<text x="645" y="361" font-size="15" fill="#65849c" font-weight="600" text-anchor="start">50.95%</text>
+<rect x="760.00" y="347" width="200.20" height="18" fill="#65849c" rx="2"/>
+<text x="970.19915159315" y="361" font-size="15" fill="#65849c" font-weight="600" text-anchor="start">54.11%</text>
+<rect x="30.00" y="387" width="1060.00" height="49" fill="#e0f1ed" rx="5"/>
+<text x="44" y="417" font-size="16" fill="#087c72" font-weight="700" text-anchor="start">F4</text>
+<text x="91" y="417" font-size="16" fill="#183750" font-weight="600" text-anchor="start">风险质量</text>
+<rect x="245.00" y="410" width="134.00" height="4" fill="#d6e2ea" rx="2"/>
+<circle cx="355.81" cy="412" r="6" fill="#087c72"/>
+<text x="394" y="417" font-size="15" fill="#087c72" font-weight="600" text-anchor="start">0.0458</text>
+<rect x="483.00" y="410" width="146.00" height="4" fill="#d6e2ea" rx="2"/>
+<circle cx="500.26" cy="412" r="6" fill="#087c72"/>
+<text x="645" y="417" font-size="15" fill="#087c72" font-weight="600" text-anchor="start">50.19%</text>
+<rect x="760.00" y="403" width="86.14" height="18" fill="#087c72" rx="2"/>
+<text x="856.1365528394848" y="417" font-size="15" fill="#087c72" font-weight="600" text-anchor="start">23.28%</text>
+<text x="245" y="461" font-size="13" fill="#4a6377" font-weight="400" text-anchor="middle">0.035</text>
+<text x="379" y="461" font-size="13" fill="#4a6377" font-weight="400" text-anchor="middle">0.048</text>
+<text x="483" y="461" font-size="13" fill="#4a6377" font-weight="400" text-anchor="middle">50.0%</text>
+<text x="629" y="461" font-size="13" fill="#4a6377" font-weight="400" text-anchor="middle">51.6%</text>
+<text x="760" y="461" font-size="13" fill="#4a6377" font-weight="400" text-anchor="middle">0%</text>
+<text x="35" y="492" font-size="15" fill="#183750" font-weight="400" text-anchor="start">前 30 名跑赢比例指每周预测前 30 名中，随后五个交易日收益超过同期股票池均值的股票占比。</text>
+<text x="35" y="518" font-size="14" fill="#4a6377" font-weight="400" text-anchor="start">Rank IC 和跑赢比例按 141 个到期周信号等权平均。累计净收益采用持仓缓冲和账户风控，含税费及单边 5 个基点滑点。</text>
+</g>
+</svg>
