@@ -56,6 +56,7 @@ def simulate(
     prepared_days=None,
     fee_schedule=None,
     market_caps: pd.Series | None = None,
+    restore_on: pd.Series | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Simulate on a validated dense panel. All amounts are CNY.
 
@@ -64,8 +65,10 @@ def simulate(
     Signals expire after one open. Blocked sales retry until the next signal
     supersedes them. Risk reductions also run between scheduled rebalances.
     Optional market_caps are as-of-close limits, effective at the next open.
-    Only portfolio drawdown can latch a permanent halt. A relaxed market
-    cap allows buying again only at the next scheduled rebalance.
+    Only portfolio drawdown can latch a permanent halt. When restore_on is
+    true at a close with a rising effective cap, allow one next-open top-up
+    of eligible holdings from the latest scheduled list. Otherwise buys
+    require a scheduled rebalance.
     Factor changes approximate reinvestment at the open, including cash in lieu
     of fractional shares. Exact dividends, taxes and settlement dates require a
     separate corporate-action ledger.
@@ -90,12 +93,23 @@ def simulate(
             market_caps.isna().any() or not market_caps.between(0, 1).all()
         ):
             raise ValueError("Missing market cap or value outside [0, 1]")
+    if restore_on is not None:
+        if (
+            not isinstance(restore_on, pd.Series)
+            or not restore_on.index.is_unique
+            or not pd.api.types.is_bool_dtype(restore_on)
+        ):
+            raise ValueError("Expected a unique boolean restore flag per session")
+        restore_on = restore_on.reindex(bars.date.unique())
+        if restore_on.isna().any():
+            raise ValueError("Missing restore flag")
     cash = peak = float(config.initial_cash)
     cap, halted = 1.0, False
     positions, pending = {}, {}
     daily, orders = [], []
     previous = {}
     selection = None
+    roster, additions = [], []
     start = min(signals)
     for date, quotes in quote_days(bars) if prepared_days is None else prepared_days:
         if date < start:
@@ -128,16 +142,24 @@ def simulate(
             for s, target in pending.items():
                 targets[s] = min(target, positions.get(s, 0))
 
-        # Risk-only sessions never increase a position. Retain any odd lot
-        # created by an adjustment unless reducing or exiting that position.
+        # Risk cuts and pending sells have priority over optional top-ups.
         if selection is None and invested > cap * nav_open + 1e-8:
             scale = cap * nav_open / invested
             for s, qty in positions.items():
                 lot = quotes[s].lot_size
                 targets[s] = min(targets[s], floor(qty * scale / lot) * lot)
 
+        elif selection is None and additions:
+            budget = nav_open * min(config.max_weight, cap / config.top_k)
+            for s in additions:
+                if s in positions and s not in pending:
+                    lot = quotes[s].lot_size
+                    target = floor(budget / (quotes[s].open * lot)) * lot
+                    targets[s] = max(positions[s], target)
+
         remaining = cap * nav_open - invested
-        for side, symbols in (("sell", sorted(positions)), ("buy", selection or [])):
+        buys = selection if selection is not None else [s for s in additions if s in targets]
+        for side, symbols in (("sell", sorted(positions)), ("buy", buys)):
             for s in symbols:
                 bar = quotes[s]
                 old = positions.get(s, 0)
@@ -179,6 +201,7 @@ def simulate(
         equity = cash + invested
         peak = max(peak, equity)
         drawdown = 1 - equity / peak
+        previous_cap = cap
         cap = 0.0 if halted else risk_cap(drawdown, config.drawdown_limit)
         halted = cap == 0
         if market_caps is not None:
@@ -187,12 +210,18 @@ def simulate(
             (date, equity, cash, invested / equity if equity else 0, drawdown, cap, halted)
         )
         selection = None
+        additions = []
         if date in signals:
             eligible = [s for s in signals[date] if not check_eligibility or quotes[s].eligible]
             if policy is None:
                 selection = select_targets(eligible, positions, config.top_k, hold_rank)
             else:
                 selection = policy(date, eligible, positions, equity, cap, rates)
+            roster = selection
+        elif restore_on is not None and restore_on.at[date] and cap > previous_cap:
+            additions = [
+                s for s in roster if s in positions and s not in pending and quotes[s].eligible
+            ]
         previous = quotes
 
     return (

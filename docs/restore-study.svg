@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590" role="img" aria-labelledby="title desc">
+<title id="title">快速反弹加仓的效果集中在一周</title>
+<desc id="desc">原区间资金流 B2 快速反弹加仓七周，四周增收，三周亏损。省去 2024 年 9 月 20 日至 27 日的加仓，累计收益从 30.61% 降至 21.86%，接近第五轮的 21.48%。</desc>
+<rect width="1120" height="590" rx="14" fill="#f7fafc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="33" y="49" font-size="27" fill="#183750" font-weight="700" text-anchor="start">七次快速反弹加仓，收益主要来自一次</text>
+<text x="34" y="82" font-size="16" fill="#4a6377" font-weight="400" text-anchor="start">量价＋资金 B2    /    2023.09.01 至 2026.06.12    /    单边滑点 5 个基点</text>
+<rect x="33.0" y="105" width="1054.0" height="1" fill="#d6e2ea" rx="2"/>
+<text x="35" y="147" font-size="18" fill="#183750" font-weight="600" text-anchor="start">每周单独关闭补仓，比较周末净资产</text>
+<text x="35" y="177" font-size="14" fill="#4a6377" font-weight="400" text-anchor="start">周信号结束日</text>
+<text x="210" y="177" font-size="14" fill="#4a6377" font-weight="400" text-anchor="start">当周补仓损益（元）</text>
+<rect x="259.0" y="190" width="1.0" height="288" fill="#95aab9" rx="2"/>
+<text x="35" y="216" font-size="15" fill="#183750" font-weight="400" text-anchor="start">2023.12.29</text>
+<rect x="259.0" y="202" width="11.9" height="18" fill="#007b70" rx="2"/>
+<text x="278.9232492258339" y="216" font-size="15" fill="#007b70" font-weight="600" text-anchor="start">+2,146</text>
+<text x="35" y="257" font-size="15" fill="#183750" font-weight="400" text-anchor="start">2024.01.26</text>
+<rect x="259.0" y="243" width="39.3" height="18" fill="#007b70" rx="2"/>
+<text x="306.2938660136941" y="257" font-size="15" fill="#007b70" font-weight="600" text-anchor="start">+7,073</text>
+<text x="35" y="298" font-size="15" fill="#183750" font-weight="400" text-anchor="start">2024.02.08</text>
+<rect x="224.0" y="284" width="35.0" height="18" fill="#b54939" rx="2"/>
+<text x="216.0356814970288" y="298" font-size="15" fill="#b54939" font-weight="600" text-anchor="end">-6,294</text>
+<text x="35" y="339" font-size="15" fill="#183750" font-weight="400" text-anchor="start">2024.04.19</text>
+<rect x="241.2" y="325" width="17.8" height="18" fill="#b54939" rx="2"/>
+<text x="233.2400092235553" y="339" font-size="15" fill="#b54939" font-weight="600" text-anchor="end">-3,197</text>
+<text x="35" y="380" font-size="15" fill="#183750" font-weight="400" text-anchor="start">2024.08.02</text>
+<rect x="248.2" y="366" width="10.8" height="18" fill="#b54939" rx="2"/>
+<text x="240.21859723663914" y="380" font-size="15" fill="#b54939" font-weight="600" text-anchor="end">-1,941</text>
+<rect x="27.0" y="398" width="533.0" height="36" fill="#e3f3f0" rx="5"/>
+<text x="35" y="421" font-size="15" fill="#183750" font-weight="600" text-anchor="start">2024.09.27</text>
+<rect x="259.0" y="407" width="240.6" height="18" fill="#007b70" rx="2"/>
+<text x="507.62615745444265" y="421" font-size="15" fill="#007b70" font-weight="600" text-anchor="start">+43,313</text>
+<text x="35" y="462" font-size="15" fill="#183750" font-weight="400" text-anchor="start">2026.04.10</text>
+<rect x="259.0" y="448" width="32.3" height="18" fill="#007b70" rx="2"/>
+<text x="299.32205442111007" y="462" font-size="15" fill="#007b70" font-weight="600" text-anchor="start">+5,818</text>
+<rect x="582.0" y="130" width="1.0" height="348" fill="#d6e2ea" rx="2"/>
+<text x="615" y="147" font-size="18" fill="#183750" font-weight="600" text-anchor="start">去掉贡献最大的一周，重跑至期末</text>
+<text x="615" y="177" font-size="14" fill="#4a6377" font-weight="400" text-anchor="start">累计净收益</text>
+<text x="615" y="210" font-size="15" fill="#183750" font-weight="400" text-anchor="start">第四轮原模型 R0</text>
+<rect x="615.0" y="222" width="377.1" height="19" fill="#3f5e9b" rx="2"/>
+<text x="1003.1375" y="238" font-size="16" fill="#3f5e9b" font-weight="600" text-anchor="start">60.34%</text>
+<text x="615" y="281" font-size="15" fill="#183750" font-weight="400" text-anchor="start">第五轮按周加仓 R1</text>
+<rect x="615.0" y="293" width="134.2" height="19" fill="#647f95" rx="2"/>
+<text x="760.23125" y="309" font-size="16" fill="#647f95" font-weight="600" text-anchor="start">21.48%</text>
+<text x="615" y="352" font-size="15" fill="#183750" font-weight="400" text-anchor="start">第六轮快速反弹加仓 D2</text>
+<rect x="615.0" y="364" width="191.3" height="19" fill="#007b70" rx="2"/>
+<text x="817.3" y="380" font-size="16" fill="#007b70" font-weight="600" text-anchor="start">30.61%</text>
+<text x="615" y="423" font-size="15" fill="#183750" font-weight="400" text-anchor="start">D2 仅关闭该周补仓</text>
+<rect x="615.0" y="435" width="136.6" height="19" fill="#647f95" rx="2"/>
+<text x="762.6018750000001" y="451" font-size="16" fill="#647f95" font-weight="600" text-anchor="start">21.86%</text>
+<rect x="34.0" y="495" width="1052.0" height="1" fill="#d6e2ea" rx="2"/>
+<text x="35" y="529" font-size="16" fill="#183750" font-weight="600" text-anchor="start">2024 年 9 月 20 日至 27 日这一周占补仓盈利周总增益的 74.2%。仅取消该周补仓后，D2 比 R1 高 0.38 个百分点。</text>
+<text x="35" y="560" font-size="14" fill="#4a6377" font-weight="400" text-anchor="start">左图按每周单独重跑计算，右图计入后续持仓与风控变化。两者统计区间不同，各周差额不能直接加总为全期收益差。</text>
+</g>
+</svg>
