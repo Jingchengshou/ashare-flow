@@ -1,4 +1,4 @@
-"""Round seven: refit one factor block at a time against matched round-four books."""
+"""Compare isolated feature blocks or learning objectives with matched round-four books."""
 
 import argparse
 import hashlib
@@ -17,7 +17,9 @@ from .factor_blocks import BLOCKS, add_blocks
 from .features import build_features
 from .history import load_study
 from .model import label_panel, walk_forward
+from .objectives import OBJECTIVES, rank_ensemble
 from .policies import FIXED, historical_fees
+from .ranking_metrics import weekly_ranking
 from .regime_study import ARMS, load_scores
 
 MODES = {"base": 1, "double_slippage": 2}
@@ -64,49 +66,80 @@ def prediction_report(weekly, control, seed):
         raise ValueError("Unmatched forecast weeks")
     stats = weekly.mean().to_dict()
     stats["weeks"] = len(weekly)
-    diff = weekly.rank_ic - control.rank_ic
-    stats["ic_delta"] = float(diff.mean())
+    diff = (weekly.rank_ic - control.rank_ic).dropna()
+    stats["ic_delta"] = float(diff.mean()) if len(diff) else None
     stats["ic_delta_ci"] = (
         block_interval(diff.to_numpy(), seed, block=4).tolist() if len(diff) >= 8 else None
     )
+    if "ndcg_at_k" in weekly:
+        stats["ic_weeks"] = int(weekly.rank_ic.count())
+        if not stats["ic_weeks"]:
+            stats["rank_ic"] = None
+        gap = weekly.top_excess - control.top_excess
+        stats["top_excess_delta"] = float(gap.mean())
+        stats["top_excess_delta_ci"] = (
+            block_interval(gap.to_numpy(), seed, block=4).tolist() if len(gap) >= 8 else None
+        )
     return stats
 
 
-def run_arm(panel, frame, prepared, cfg, arm, window, prior, baseline, previous, out):
+def forecasts(frame, cfg, with_flow, start, objectives):
+    """Refit each variant independently. M4 combines only the four matched score tables."""
+    if objectives:
+        fitted = {}
+        for name in OBJECTIVES:
+            scores = walk_forward(frame, cfg, with_flow, objective=name)
+            fitted[name] = scores.loc[scores.date >= start].reset_index(drop=True)
+            yield name, fitted[name]
+        yield "M4", rank_ensemble(fitted)
+    else:
+        for name in ["F0", *BLOCKS]:
+            if name == "F1" and not with_flow:
+                continue
+            scores = walk_forward(frame, cfg, with_flow, block=name)
+            yield name, scores.loc[scores.date >= start].reset_index(drop=True)
+
+
+def run_arm(
+    panel, frame, prepared, cfg, arm, window, prior, baseline, previous, out, *, objectives=False
+):
     rule = ARMS[arm]
     history = previous / window / arm
     ref = prior[window][arm]
     frozen = load_scores((baseline / arm if window == "original" else history) / "scores.csv", ref)
     navs = {mode: {} for mode in MODES}
-    result = {"rule": rule, "signal_weeks": ref["signal_weeks"], "blocks": {}}
-    for name in ["F0", *BLOCKS]:
-        if name == "F1" and arm == "price":
-            continue
+    control_name = "M0" if objectives else "F0"
+    variants = {}
+    result = {"rule": rule, "signal_weeks": ref["signal_weeks"]}
+    result["models" if objectives else "blocks"] = variants
+    metric_fn = weekly_ranking if objectives else weekly_metrics
+    for name, scores in forecasts(
+        frame, cfg, arm == "price_flow", pd.Timestamp(ref["start"]), objectives
+    ):
         print(window, arm, name, flush=True)
-        scores = walk_forward(frame, cfg, with_flow=arm == "price_flow", block=name)
-        scores = scores.loc[scores.date >= pd.Timestamp(ref["start"])].reset_index(drop=True)
         keys = ["date", "symbol", "trained_through"]
         if not scores[keys].equals(frozen[keys]) or (scores.trained_through > scores.date).any():
             raise ValueError("Candidate set or training cutoff changed")
-        if name == "F0" and not scores.equals(frozen):
+        if name == control_name and not scores.equals(frozen):
             raise ValueError("Control predictions differ from round four")
         folder = out / window / arm / name
         folder.mkdir(parents=True)
         file = folder / "scores.csv"
         scores.to_csv(file, index=False)
-        weekly = weekly_metrics(scores, frame, cfg.top_k)
+        weekly = metric_fn(scores, frame, cfg.top_k)
         weekly.to_csv(folder / "weekly.csv")
-        if name == "F0":
+        if name == control_name:
             control = weekly
-        cols = BLOCKS.get(name, [])
-        observed = frame.set_index(["date", "symbol"])[cols].reindex(
-            pd.MultiIndex.from_frame(scores[["date", "symbol"]])
-        )
         entry = {
             "score_sha256": hashlib.sha256(file.read_bytes()).hexdigest(),
-            "coverage": observed.notna().mean().to_dict(),
             "prediction": prediction_report(weekly, control, cfg.seed),
         }
+        if not objectives:
+            cols = BLOCKS.get(name, [])
+            observed = frame.set_index(["date", "symbol"])[cols].reindex(
+                pd.MultiIndex.from_frame(scores[["date", "symbol"]])
+            )
+            entry["coverage"] = observed.notna().mean().to_dict()
         for mode, mult in MODES.items():
             params = replace(cfg, slippage_bps=cfg.slippage_bps * mult)
             daily, orders = simulate(
@@ -117,7 +150,7 @@ def run_arm(panel, frame, prepared, cfg, arm, window, prior, baseline, previous,
                 prepared_days=prepared,
                 fee_schedule=historical_fees,
             )
-            if name == "F0":
+            if name == control_name:
                 verify_book(history / mode / rule, daily, orders)
             dest = folder / mode
             dest.mkdir()
@@ -125,29 +158,36 @@ def run_arm(panel, frame, prepared, cfg, arm, window, prior, baseline, previous,
             orders.to_csv(dest / "orders.csv", index=False)
             entry[mode] = execution_stats(daily, orders, panel)
             navs[mode][name] = daily.set_index("date").equity / cfg.initial_cash
-        result["blocks"][name] = entry
+        variants[name] = entry
 
     for mode, curves in navs.items():
         nav = pd.DataFrame(curves)
         nav.to_csv(out / window / arm / f"{mode}_curves.csv", index_label="date")
         comparisons = {}
         for name in nav.columns[1:]:
-            comparison = compare_curves(nav[["F0", name]], seed=cfg.seed, pair=("F0", name))
+            comparison = compare_curves(
+                nav[[control_name, name]], seed=cfg.seed, pair=(control_name, name)
+            )
             comparisons[name] = comparison["increment"]
             for block, metrics in comparison["metrics"].items():
-                result["blocks"][block][mode].update(metrics)
+                variants[block][mode].update(metrics)
         result[mode + "_increment"] = comparisons
     result["baseline_verified"] = True
     return result
 
 
-def run_window(panel, index, window, prior, baseline, previous, out):
+def run_window(panel, index, window, prior, baseline, previous, out, *, objectives=False):
     cfg = Config(**prior["config"])
     if cfg != Config():
         raise ValueError("Expected round-four research settings")
     dates = pd.DatetimeIndex(panel.date.unique()).sort_values()
     market = index.reindex(dates)
-    frame = label_panel(add_blocks(build_features(panel), market), cfg.horizon)
+    features = build_features(panel)
+    if market.isna().any() or not (market > 0).all():
+        raise ValueError("Invalid benchmark coverage")
+    if not objectives:
+        features = add_blocks(features, market)
+    frame = label_panel(features, cfg.horizon)
     ref = prior[window]["price"]
     start = pd.Timestamp(ref["start"])
     if dates[-1] != pd.Timestamp(ref["end"]):
@@ -163,22 +203,34 @@ def run_window(panel, index, window, prior, baseline, previous, out):
         if arm == "price_flow" and window == "later":
             continue
         report["arms"][arm] = run_arm(
-            panel, frame, prepared, cfg, arm, window, prior, baseline, previous, out
+            panel,
+            frame,
+            prepared,
+            cfg,
+            arm,
+            window,
+            prior,
+            baseline,
+            previous,
+            out,
+            objectives=objectives,
         )
     return report
 
 
-def screen(report):
+def screen(report, *, objectives=False):
     """Apply the pre-specified joint checks only to the two complete B2 windows."""
     checks = {}
-    for name in BLOCKS:
+    control_name = "M0" if objectives else "F0"
+    criteria = ("top_excess", "ndcg_at_k") if objectives else ("rank_ic", "top_hit")
+    candidates = [*OBJECTIVES[1:], "M4"] if objectives else list(BLOCKS)
+    for name in candidates:
         by_window = {}
         for window in ("earlier", "original"):
-            section = report[window]["arms"]["price_flow"]["blocks"]
-            variant, control = section[name], section["F0"]
+            section = report[window]["arms"]["price_flow"]["models" if objectives else "blocks"]
+            variant, control = section[name], section[control_name]
             conditions = {
-                key: variant["prediction"][key] > control["prediction"][key]
-                for key in ("rank_ic", "top_hit")
+                key: variant["prediction"][key] > control["prediction"][key] for key in criteria
             }
             for mode in MODES:
                 conditions[mode + "_net"] = (
@@ -197,12 +249,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("data", "earlier", "qlib", "benchmark", "baseline", "previous", "out"):
         parser.add_argument(f"--{key}", type=Path, required=True)
+    parser.add_argument(
+        "--objectives", action="store_true", help="Run M0–M4 with the original features"
+    )
     args = parser.parse_args()
     if args.out.exists() and (not args.out.is_dir() or any(args.out.iterdir())):
         raise ValueError("Choose a new or empty output path")
     prior = json.loads((args.previous / "comparison.json").read_text(encoding="utf8"))
     index = pd.read_csv(args.benchmark, parse_dates=["date"]).set_index("date").close
-    report = {"config": asdict(Config()), "features": BLOCKS}
+    report = {"config": asdict(Config())}
+    if args.objectives:
+        report.update(features="F0", primary_pair=["M0", "M2"])
+    else:
+        report["features"] = BLOCKS
     panel, audit = load_study(args.data, args.qlib)
     for window in ("original", "later", "earlier"):
         if window == "later":
@@ -212,9 +271,16 @@ def main():
         if audit != prior["audit"][window]:
             raise ValueError(f"Input coverage changed for {window}")
         report[window] = run_window(
-            panel, index, window, prior, args.baseline, args.previous, args.out
+            panel,
+            index,
+            window,
+            prior,
+            args.baseline,
+            args.previous,
+            args.out,
+            objectives=args.objectives,
         )
-    report["screen"] = screen(report)
+    report["screen"] = screen(report, objectives=args.objectives)
     payload = json.dumps(report, indent=2, allow_nan=False)
     (args.out / "comparison.json").write_text(payload + "\n", encoding="utf8")
 

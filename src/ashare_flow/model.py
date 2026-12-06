@@ -2,11 +2,11 @@
 
 import numpy as np
 import pandas as pd
-from lightgbm import LGBMRegressor
 
 from .config import Config
 from .factor_blocks import BLOCKS
 from .features import BASE_FEATURES, FLOW_FEATURES
+from .objectives import OBJECTIVES, fit_objective
 
 
 def label_panel(features: pd.DataFrame, horizon: int) -> pd.DataFrame:
@@ -21,9 +21,11 @@ def label_panel(features: pd.DataFrame, horizon: int) -> pd.DataFrame:
 
 
 def walk_forward(
-    frame: pd.DataFrame, cfg: Config, with_flow: bool, *, block: str = "F0"
+    frame: pd.DataFrame, cfg: Config, with_flow: bool, *, block: str = "F0", objective: str = "M0"
 ) -> pd.DataFrame:
     """Re-fit on mature daily labels only. Predict on each week's last session."""
+    if objective not in OBJECTIVES:
+        raise ValueError("Choose a fitted objective from M0 through M3")
     if block != "F0" and block not in BLOCKS:
         raise ValueError("Expected a single registered feature block or F0")
     if block == "F1" and not with_flow:
@@ -53,22 +55,14 @@ def walk_forward(
                 raise ValueError("Training window needs more data or more eligible symbols")
             if with_flow and train.flow_1d.isna().all():
                 raise ValueError("Flow ablation requires historical large-order observations")
-            model = LGBMRegressor(
-                n_estimators=60,
-                learning_rate=0.045,
-                num_leaves=9,
-                min_child_samples=40,
-                reg_lambda=10,
-                random_state=cfg.seed,
-                n_jobs=1,
-                deterministic=True,
-                force_col_wise=True,
-                verbosity=-1,
-            )
-            model.fit(train[cols], train.target)
+            model = fit_objective(train, cols, cfg, objective)
             trained_through = train.label_end.max()
         result = today[["symbol"]].copy()
-        result["score"] = model.predict(today[cols])
+        result["score"] = (
+            model.predict_proba(today[cols])[:, 1]
+            if objective == "M1"
+            else model.predict(today[cols])
+        )
         result["trained_through"] = trained_through
         predictions.append(result.reset_index())
     if not predictions:
