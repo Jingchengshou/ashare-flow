@@ -121,11 +121,12 @@ python -m ashare_flow.v2_data --only qlib
 python -m ashare_flow.v2_data --only benchmark
 ```
 
-仅在生成冻结记录后，才按同一入口增加 `--windows reserve` 恢复保留历史及该期 H00300。Windows 临时路径较长时，可给 pytest 传入工作区内的短路径，例如 `--basetemp ../pt-v2`。
+保留历史的原文件可提前暂存并核验字节哈希。运行 `--stage freeze` 生成冻结记录后，可用 `python -m ashare_flow.v2_data --only benchmark --windows reserve` 纳入该期 H00300，再运行锁定检验。Windows 临时路径较长时，可给 pytest 传入工作区内的短路径，例如 `--basetemp ../pt-v2`。
 
 ```bash
 python -m ashare_flow.v2_study --config configs/v2.toml --stage preflight --out runs/v2
 python -m ashare_flow.v2_study --config configs/v2.toml --stage development --out runs/v2 --resume
+python -m ashare_flow.v2_study --config configs/v2.toml --stage freeze --out runs/v2 --resume
 python -m ashare_flow.v2_study --config configs/v2.toml --stage locked-test --out runs/v2 --resume
 python -m ashare_flow.v2_study --config configs/v2.toml --stage report --out runs/v2 --resume
 ```

@@ -4,6 +4,7 @@ from dataclasses import replace
 
 import pandas as pd
 
+from ashare_flow import v2_study
 from ashare_flow.backtest import simulate
 from ashare_flow.config import Config
 from ashare_flow.data import FLOWS, PRICES, make_demo
@@ -20,6 +21,41 @@ def _read_book(root, scenario, name):
 
 def _prefix(rows, date):
     return rows.loc[rows.date.le(date)].reset_index(drop=True)
+
+
+def test_freeze_precedes_reserve_benchmark_check(tmp_path, monkeypatch):
+    check = {"source": {"commit": "committed", "code_sha256": "model"}, "inputs": {}}
+    v2_study.save_json(
+        tmp_path / "development.json",
+        {
+            "selection_allowed": True,
+            "selection": {"selected": None},
+            "key": v2_study.training_key(check["source"], check["inputs"], "development"),
+            "successful_model_window_runs": 52,
+        },
+    )
+    inspected = []
+
+    def inspect_reserve(*args, **kwargs):
+        assert (tmp_path / "freeze.json").is_file()
+        assert kwargs["include_reserve"]
+        inspected.append(True)
+        return {
+            "source": check["source"],
+            "inputs": {
+                "reserve": {"status": "READY"},
+                "qlib": {"status": "READY"},
+                "benchmark": {"status": "BLOCKED"},
+            },
+        }
+
+    monkeypatch.setattr(v2_study, "describe_run", inspect_reserve)
+    args = (check, tmp_path / "v2.toml", {}, {}, tmp_path, Config(), True)
+    assert v2_study.locked_test(*args, freeze_only=True)["status"] == "PASS"
+    assert not inspected
+    assert v2_study.locked_test(*args)["status"] == "BLOCKED"
+    assert inspected
+    assert not (tmp_path / "reserve").exists()
 
 
 def test_execution_delay_retains_original_buffered_roster_after_holdings_change():

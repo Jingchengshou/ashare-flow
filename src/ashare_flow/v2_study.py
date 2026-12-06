@@ -415,7 +415,7 @@ def model_window(
             ]
             results[model]["regime_trading"] = trade_regime_report(daily, orders, active_regime)
     for model, equity in books.items():
-        control = comparison_reference(model)
+        control = BASELINE if name == "reserve" else comparison_reference(model)
         if control in books and control != model:
             results[model]["paired_returns"] = {
                 scenario: paired_return_report(
@@ -672,7 +672,42 @@ def development(check, paths, windows, out, cfg, resume, archive):
     return result
 
 
-def locked_test(check, config_path, paths, windows, out, cfg, resume):
+def development_pressures(dev, selected, paths, windows, out, cfg, inputs, index):
+    """Stress the already frozen challenger without fitting any new parameters."""
+    pressures = {}
+    for window in (*FULL, "continuous"):
+        metrics = dev["windows"][window]["models"][selected]["metrics"]
+        if {"20", "delay"}.issubset(metrics):
+            stresses = metrics
+        else:
+            root = out / "development" / window / selected
+            score_file = root / "scores.csv"
+            expected = dev["windows"][window]["models"][selected]["scores_sha256"]
+            if digest(score_file.read_bytes()) != expected:
+                raise ValueError(f"Frozen score table was modified for {window}")
+            scores = pd.read_csv(
+                score_file, parse_dates=["date", "trained_through"], float_precision="round_trip"
+            )
+            panel, _ = panel_for(window, windows, paths, inputs)
+            stresses, _, _ = evaluations(
+                panel,
+                scores,
+                cfg,
+                "B2",
+                index,
+                out / "pressure" / window / selected,
+                scenarios=("20", "delay"),
+            )
+        for scenario in ("20", "delay"):
+            pressures[f"{window}/{scenario}"] = {
+                **stresses[scenario]["pressure"],
+                "net_return": stresses[scenario]["net_return"],
+                "cost_cny": stresses[scenario]["cost_cny"],
+            }
+    return pressures
+
+
+def locked_test(check, config_path, paths, windows, out, cfg, resume, *, freeze_only=False):
     from .v2_evaluation import reserve_gate
 
     path = out / "locked-test.json"
@@ -712,8 +747,15 @@ def locked_test(check, config_path, paths, windows, out, cfg, resume):
                 return existing
     else:
         save_json(freeze_path, proposed)
+    if freeze_only:
+        return status("PASS", candidate=selected)
     reserve = describe_run(config_path, paths, out, include_reserve=True)
     inputs, source = reserve["inputs"], reserve["source"]
+    missing = prerequisite(inputs, "reserve", "qlib", "benchmark")
+    if missing:
+        result = status("BLOCKED", reason="Missing or unverified " + ", ".join(missing))
+        save_json(path, result)
+        return result
     index = repository_index(inputs, paths)
     key = training_key(source, inputs, "reserve")
 
@@ -743,10 +785,15 @@ def locked_test(check, config_path, paths, windows, out, cfg, resume):
             result["status"] = "FAILED"
         else:
             target = measures[target_name]["metrics"]
+            pressures = {name: target[name]["pressure"] for name in ("20", "delay")}
+            if selected is not None:
+                pressures.update(
+                    development_pressures(dev, selected, paths, windows, out, cfg, inputs, index)
+                )
             result["reserve_gate"] = reserve_gate(
                 measures[BASELINE]["metrics"],
                 target,
-                pressures={name: target[name]["pressure"] for name in ("20", "delay")},
+                pressures=pressures,
                 candidate_selected=selected is not None,
             )
             result["forward_validation"] = "待前向验证"
@@ -761,7 +808,7 @@ def main():
     parser.add_argument("--config", type=Path, default=ROOT / "configs/v2.toml")
     parser.add_argument(
         "--stage",
-        choices=("preflight", "development", "locked-test", "report", "all"),
+        choices=("preflight", "development", "freeze", "locked-test", "report", "all"),
         default="all",
     )
     parser.add_argument("--out", type=Path, required=True)
@@ -790,8 +837,17 @@ def main():
         return
     if args.stage in ("all", "development"):
         development(check, paths, windows, args.out, cfg, args.resume, args.archive)
-    if args.stage in ("all", "locked-test"):
-        locked_test(check, args.config, paths, windows, args.out, cfg, args.resume)
+    if args.stage in ("all", "freeze", "locked-test"):
+        locked_test(
+            check,
+            args.config,
+            paths,
+            windows,
+            args.out,
+            cfg,
+            args.resume,
+            freeze_only=args.stage == "freeze",
+        )
     if args.stage == "all":
         write_report(args.out)
 
