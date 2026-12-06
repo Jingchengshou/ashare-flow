@@ -7,14 +7,14 @@ from lightgbm import LGBMClassifier, LGBMRanker, LGBMRegressor
 OBJECTIVES = ("M0", "M1", "M2", "M3")
 
 
-def relevance(train):
+def relevance(train, *, ascending=False):
     """Label within each date. Rows must already be sorted by date, then symbol."""
     if not train.index.is_monotonic_increasing or not train.target.notna().all():
         raise ValueError("Expected chronological groups of mature outcomes")
     if not pd.MultiIndex.from_arrays([train.index, train.symbol]).is_monotonic_increasing:
         raise ValueError("Expected ascending symbols within each date")
     groups = train.target.groupby(level=0, sort=False)
-    rank = groups.rank(ascending=False, method="first").to_numpy()
+    rank = groups.rank(ascending=ascending, method="first").to_numpy()
     n = groups.transform("size").to_numpy()
     return sum((rank <= (n + divisor - 1) // divisor).astype(np.int32) for divisor in (10, 5, 2))
 
@@ -35,9 +35,9 @@ def fit_objective(train, cols, cfg, objective):
     x = train[cols]
     if objective == "M0":
         return LGBMRegressor(**params).fit(x, train.target)
-    grade = relevance(train)
+    grade = relevance(train, ascending=objective == "downside")
     top = grade == 3
-    if objective == "M1":
+    if objective in ("M1", "downside"):
         return LGBMClassifier(**params).fit(x, top.astype(np.int32))
     if objective == "M2":
         sizes = train.groupby(level=0, sort=False).size().to_numpy()

@@ -24,8 +24,8 @@ def walk_forward(
     frame: pd.DataFrame, cfg: Config, with_flow: bool, *, block: str = "F0", objective: str = "M0"
 ) -> pd.DataFrame:
     """Re-fit on mature daily labels only. Predict on each week's last session."""
-    if objective not in OBJECTIVES:
-        raise ValueError("Choose a fitted objective from M0 through M3")
+    if objective not in (*OBJECTIVES, "downside"):
+        raise ValueError("Choose a fitted objective from M0 through M3 or downside")
     if block != "F0" and block not in BLOCKS:
         raise ValueError("Expected a single registered feature block or F0")
     if block == "F1" and not with_flow:
@@ -60,7 +60,7 @@ def walk_forward(
         result = today[["symbol"]].copy()
         result["score"] = (
             model.predict_proba(today[cols])[:, 1]
-            if objective == "M1"
+            if objective in ("M1", "downside")
             else model.predict(today[cols])
         )
         result["trained_through"] = trained_through
