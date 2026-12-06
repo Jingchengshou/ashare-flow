@@ -55,6 +55,7 @@ def simulate(
     policy=None,
     prepared_days=None,
     fee_schedule=None,
+    market_caps: pd.Series | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Simulate on a validated dense panel. All amounts are CNY.
 
@@ -62,6 +63,9 @@ def simulate(
     same risk-scaled target weights and can be reduced by the risk overlay.
     Signals expire after one open. Blocked sales retry until the next signal
     supersedes them. Risk reductions also run between scheduled rebalances.
+    Optional market_caps are as-of-close limits, effective at the next open.
+    Only portfolio drawdown can latch a permanent halt. A relaxed market
+    cap allows buying again only at the next scheduled rebalance.
     Factor changes approximate reinvestment at the open, including cash in lieu
     of fractional shares. Exact dividends, taxes and settlement dates require a
     separate corporate-action ledger.
@@ -78,6 +82,14 @@ def simulate(
     ranked = scores.sort_values(["date", "score", "symbol"], ascending=[True, False, True])
     signals = ranked.groupby("date").symbol.agg(list).to_dict()
     bars = panel.loc[panel.date >= min(signals)]
+    if market_caps is not None:
+        if not isinstance(market_caps, pd.Series) or not market_caps.index.is_unique:
+            raise ValueError("Expected one market cap per trading session")
+        market_caps = market_caps.reindex(bars.date.unique())
+        if not pd.api.types.is_numeric_dtype(market_caps) or (
+            market_caps.isna().any() or not market_caps.between(0, 1).all()
+        ):
+            raise ValueError("Missing market cap or value outside [0, 1]")
     cash = peak = float(config.initial_cash)
     cap, halted = 1.0, False
     positions, pending = {}, {}
@@ -169,6 +181,8 @@ def simulate(
         drawdown = 1 - equity / peak
         cap = 0.0 if halted else risk_cap(drawdown, config.drawdown_limit)
         halted = cap == 0
+        if market_caps is not None:
+            cap = min(cap, float(market_caps.at[date]))
         daily.append(
             (date, equity, cash, invested / equity if equity else 0, drawdown, cap, halted)
         )
