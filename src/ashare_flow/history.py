@@ -36,13 +36,14 @@ def _membership(weights, dates):
     return active.loc[:, active.any() & active.columns.str.startswith(("60", "00"))]
 
 
-def _cross_sections(root, dates, symbols):
+def _cross_sections(root, dates, symbols, daily_roots=None):
     """Filter each day's complete CSVs before concatenation to bound memory."""
     chunks = []
     for day in dates:
 
         def read(name, cols, day=day):
-            path = root / name / f"{day:%Y%m%d}.csv"
+            source = root if daily_roots is None else daily_roots[day]
+            path = source / name / f"{day:%Y%m%d}.csv"
             raw = pd.read_csv(path, usecols=["ts_code", "trade_date", *cols])
             if not raw.trade_date.eq(int(day.strftime("%Y%m%d"))).all():
                 raise ValueError(f"Unexpected date in {path}")
@@ -113,24 +114,33 @@ def _exchange(df, old, effective, new, ratio):
     df.loc[ix, ["eligible", "can_buy"]] = False
 
 
-def load_study(root: Path, qlib_zip: Path, *, start=20230103, end=20260612):
+def load_study(
+    root: Path, qlib_zip: Path, *, start=20230103, end=20260612, additional_roots=()
+):
     """Return validated daily rows plus an audit of coverage and reconciliation."""
     cal = pd.read_csv(root / "trade_cal.csv")
+    daily_roots = None
+    roots = (root, *additional_roots)
+    if additional_roots:
+        for other in additional_roots:
+            other_calendar = pd.read_csv(other / "trade_cal.csv")
+            if not cal.equals(other_calendar):
+                raise ValueError("Different versions of the source trading calendar")
+        daily_roots = _continuous_roots(roots, start, end)
     days = cal.loc[
         (cal.exchange == "SSE") & cal.is_open.eq(1) & cal.cal_date.between(start, end),
         "cal_date",
     ]
     dates = pd.DatetimeIndex(pd.to_datetime(days.astype(str))).sort_values()
-    weights = pd.concat(
-        [pd.read_csv(p) for p in sorted((root / "index_weight").glob("*_000300.SH.csv"))]
-    )
+    snapshots = _weight_snapshots(roots)
+    weights = pd.concat([pd.read_csv(p) for p in snapshots])
     if not weights.groupby("trade_date").size().eq(300).all():
         raise ValueError("Incomplete CSI 300 snapshot")
     membership = _membership(weights, dates)
     symbols = membership.columns
     with ZipFile(qlib_zip) as archive:
         ref = _reference(archive, dates, symbols)
-    df = _cross_sections(root, dates, symbols)
+    df = _cross_sections(root, dates, symbols, daily_roots)
     live = df.open.notna()
     if not live.equals(ref.open.notna()):
         raise ValueError(
@@ -187,3 +197,32 @@ def load_study(root: Path, qlib_zip: Path, *, start=20230103, end=20260612):
     if orphan.any():
         audit["orphan_flows_excluded"] = int(orphan.sum())
     return panel, audit
+
+
+def _weight_snapshots(roots):
+    files = {}
+    for root in roots:
+        for path in sorted((root / "index_weight").glob("*_000300.SH.csv")):
+            first = files.setdefault(path.name, path)
+            if first != path and first.read_bytes() != path.read_bytes():
+                raise ValueError(f"Conflicting constituent snapshots: {path.name}")
+    return list(files.values())
+
+
+def _continuous_roots(roots, start, end):
+    sources = {}
+    for root in roots:
+        for daily in sorted((root / "daily").glob("????????.csv")):
+            if not daily.stem.isdigit() or not start <= int(daily.stem) <= end:
+                continue
+            flow = root / "moneyflow" / daily.name
+            if not flow.is_file():
+                raise FileNotFoundError(flow)
+            day = pd.to_datetime(daily.stem, format="%Y%m%d")
+            previous = sources.setdefault(day, root)
+            if previous != root and (
+                daily.read_bytes() != (previous / "daily" / daily.name).read_bytes()
+                or flow.read_bytes() != (previous / "moneyflow" / flow.name).read_bytes()
+            ):
+                raise ValueError(f"Conflicting raw observations on {day.date()}")
+    return sources

@@ -59,6 +59,7 @@ def simulate(
     restore_on: pd.Series | None = None,
     allocation=None,
     observe_close=None,
+    execution_delay_sessions: int = 0,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Simulate on a validated dense panel. All amounts are CNY.
 
@@ -73,6 +74,8 @@ def simulate(
     require a scheduled rebalance.
     Optional allocation maps each scheduled selection to target NAV weights at
     the signal close. observe_close receives marked weights before new signals.
+    One extra execution session keeps the original close's buffered selection.
+    A tighter risk cap can reduce those weights without reselecting the roster.
     Factor changes approximate reinvestment at the open, including cash in lieu
     of fractional shares. Exact dividends, taxes and settlement dates require a
     separate corporate-action ledger.
@@ -81,6 +84,8 @@ def simulate(
         raise ValueError("Scheduled allocation does not support unscheduled top-ups")
     if policy is not None and hold_rank is not None:
         raise ValueError("Choose either a dynamic policy or a fixed hold_rank")
+    if type(execution_delay_sessions) is not int or execution_delay_sessions not in (0, 1):
+        raise ValueError("Execution supports zero or one extra session")
     if scores.empty or scores.duplicated(["date", "symbol"]).any():
         raise ValueError("Expected nonempty, unique daily scores")
     if not np.isfinite(scores.score).all():
@@ -116,6 +121,7 @@ def simulate(
     previous = {}
     weights = None
     selection = None
+    deferred = None
     roster, additions = [], []
     start = min(signals)
     for date, quotes in quote_days(bars) if prepared_days is None else prepared_days:
@@ -243,6 +249,14 @@ def simulate(
             additions = [
                 s for s in roster if s in positions and s not in pending and quotes[s].eligible
             ]
+        if execution_delay_sessions:
+            next_order = (selection, weights) if selection is not None else None
+            selection, weights = deferred if deferred is not None else (None, None)
+            deferred = next_order
+            if weights is not None:
+                gross = sum(weights.values())
+                if gross > cap:
+                    weights = {symbol: weight * cap / gross for symbol, weight in weights.items()}
         previous = quotes
 
     return (
