@@ -381,7 +381,11 @@ def model_window(
         print(name, model, "replay", flush=True)
         folder = dest / model
         save_csv(scores, folder / "scores.csv")
-        scenarios = ("5", "10", "20", "delay") if name == "reserve" else ("5", "10")
+        scenarios = (
+            ("5", "10", "20", "delay")
+            if name == "reserve" or model in {BASELINE, "B2-H10"}
+            else ("5", "10")
+        )
         try:
             metrics, equity, benchmark = evaluations(
                 panel,
@@ -422,6 +426,16 @@ def model_window(
                 )
                 for scenario, nav in equity.items()
             }
+        if model == "B2-FUSION" and "B2-H10" in books:
+            results[model]["paired_returns_vs_H10"] = {
+                scenario: paired_return_report(
+                    books["B2-H10"][scenario],
+                    nav,
+                    seed=cfg.seed,
+                    family_size=len(CANDIDATES) - 1,
+                )
+                for scenario, nav in equity.items()
+            }
 
     prediction = status("NOT_RUN", reason="No matched scores")
     if BASELINE in forecasts:
@@ -439,7 +453,9 @@ def model_window(
             matches = {
                 name: forecast
                 for name, forecast in forecasts.items()
-                if comparison_reference(name) == control or name == control
+                if comparison_reference(name) == control
+                or name == control
+                or (control == "B2-H10" and name == "B2-FUSION")
             }
             if control in matches and len(matches) > 1:
                 _, matched_summary = prediction_report(

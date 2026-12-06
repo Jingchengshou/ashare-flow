@@ -113,6 +113,16 @@ ashare-flow --demo --config configs/research.toml --out runs/demo
 
 在独立研究分支运行。先按协议和附带数据工具准备固定版的 `data/course`、`data/earlier`、`data/holdout`、`data/cn_data.zip`、`data/H00300.csv`。锁参验证另需 `data/reserve`。可用 `--help` 查看路径覆盖选项。可选算法和画图依赖通过 `python -m pip install -e ".[dev,v2]"` 安装。
 
+可用下列命令恢复已登记的免费学术数据。Git blob 与 SHA-256 通过后才将文件登记为就绪。网络恢复后重执行同一个命令可续下。
+
+```bash
+python -m ashare_flow.v2_data --only course --workers 20
+python -m ashare_flow.v2_data --only qlib
+python -m ashare_flow.v2_data --only benchmark
+```
+
+仅在生成冻结记录后，才按同一入口增加 `--windows reserve` 恢复保留历史及该期 H00300。Windows 临时路径较长时，可给 pytest 传入工作区内的短路径，例如 `--basetemp ../pt-v2`。
+
 ```bash
 python -m ashare_flow.v2_study --config configs/v2.toml --stage preflight --out runs/v2
 python -m ashare_flow.v2_study --config configs/v2.toml --stage development --out runs/v2 --resume

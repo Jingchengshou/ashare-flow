@@ -4,7 +4,13 @@ import json
 
 import pytest
 
-from ashare_flow.v2_data import _benchmark_preflight, _tree, _weight_covers, preflight
+from ashare_flow.v2_data import (
+    _benchmark_preflight,
+    _snapshot_days,
+    _tree,
+    _weight_covers,
+    preflight,
+)
 
 
 def test_pinned_git_tree_rejects_substituted_blob(tmp_path):
@@ -67,3 +73,19 @@ def test_membership_requires_prior_snapshot_and_reserve_not_read_by_default(tmp_
     missing = preflight(tmp_path)["inputs"]
     assert missing["reserve"]["status"] == "NOT_RUN"
     assert all(missing[key]["status"] == "BLOCKED" for key in ("course", "qlib", "benchmark"))
+
+
+def test_monthly_file_can_hold_multiple_complete_snapshots(tmp_path):
+    path = tmp_path / "202003_000300.SH.csv"
+    days = ["20200302", "20200331"]
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["index_code", "con_code", "trade_date", "weight"])
+        writer.writerows(
+            ("000300.SH", f"{i:06}.SZ", day, "0.3") for day in days for i in range(300)
+        )
+    assert _snapshot_days(path, "202003") == days
+    with path.open("a", encoding="utf-8") as stream:
+        stream.write("000300.SH,000001.SZ,20200302,0.3\n")
+    with pytest.raises(ValueError, match="Invalid CSI 300"):
+        _snapshot_days(path, "202003")

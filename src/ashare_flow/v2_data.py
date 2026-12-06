@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import shutil
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from decimal import Decimal, InvalidOperation
@@ -103,22 +104,24 @@ def _weight_months(first, last, files):
     }
 
 
-def _validate_weight(path, month):
+def _snapshot_days(path, month):
+    snapshots = defaultdict(set)
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        rows = list(csv.DictReader(stream))
-    days = {row["trade_date"] for row in rows}
-    if (
-        len(rows) != 300
-        or len({row["con_code"] for row in rows}) != 300
-        or len(days) != 1
-        or any(row["index_code"] != "000300.SH" for row in rows)
-    ):
-        raise ValueError(f"Invalid CSI 300 constituent snapshot: {path.name}")
-    day = days.pop()
-    date.fromisoformat(day)
-    if not day.startswith(month):
-        raise ValueError(f"Wrong date for CSI 300 constituent snapshot: {path.name}")
-    return day
+        for row in csv.DictReader(stream):
+            day, symbol = row["trade_date"], row["con_code"]
+            if (
+                row["index_code"] != "000300.SH"
+                or not day.startswith(month)
+                or not symbol
+                or symbol in snapshots[day]
+            ):
+                raise ValueError(f"Invalid CSI 300 constituent snapshot: {path.name}")
+            snapshots[day].add(symbol)
+    if not snapshots or any(len(symbols) != 300 for symbols in snapshots.values()):
+        raise ValueError(f"Incomplete CSI 300 constituent snapshot: {path.name}")
+    for day in snapshots:
+        date.fromisoformat(day)
+    return sorted(snapshots)
 
 
 def _weight_covers(days, snapshots):
@@ -173,7 +176,7 @@ def _window_preflight(root, key, trees):
                 bad_blobs.append(f"{kind}/{filename}")
             if kind == "index_weight":
                 try:
-                    snapshots.append(_validate_weight(path, WEIGHT_NAME.fullmatch(filename)[1]))
+                    snapshots.extend(_snapshot_days(path, WEIGHT_NAME.fullmatch(filename)[1]))
                 except (ValueError, KeyError) as exc:
                     errors.append(str(exc))
 
